@@ -1,465 +1,1408 @@
 \documentclass[11pt,a4paper,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,amssymb}
-\usepackage[width=150mm,height=233mm,hcentering,includehead,headsep=6mm]{geometry}
+\usepackage[width=150mm,height=229mm,hcentering,includehead,headsep=6mm]{geometry}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
   pdftitle={Area and Intrinsic Diameter of Closed Convex Surfaces},
   pdfauthor={Tseng},
-  pdfsubject={Alexandrov's isodiametric inequality for convex surfaces},
-  pdfkeywords={convex surfaces, intrinsic diameter, Green function, second variation}
+  pdfsubject={Alexandrov's isodiametric inequality and its equality case},
+  pdfkeywords={convex surfaces, intrinsic diameter, rigidity, Green function}
 }
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-
+\numberwithin{equation}{section}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\B}{\overline{B}}
-\newcommand{\diag}{\operatorname{Diag}}
-\DeclareMathOperator{\dist}{dist}
+\newcommand{\D}{\mathcal{D}}
+\newcommand{\dd}{\mathrm{d}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\diam}{diam}
 
 \title[Area and intrinsic diameter of convex surfaces]
   {\large Area and Intrinsic Diameter\\of Closed Convex Surfaces}
 \author{Tseng}
 \date{}
 \subjclass[2020]{Primary 53C45, 53C20. Secondary 52A15}
-\keywords{Convex surface, isodiametric inequality, intrinsic diameter, Green function}
+\keywords{Convex surfaces, intrinsic diameter, isodiametric inequality, rigidity}
 \thanks{\textit{AI Disclosure:} The author selected the problem. AI developed the proof and wrote the manuscript.}
 
 \begin{document}
 
 \begin{abstract}
-We prove the sharp inequality \(A\leq (\pi/2)D^2\) conjectured by
-Alexandrov for the area \(A\) and intrinsic diameter \(D\) of a closed
-convex surface. On a smooth two-sphere, the mixed Hessian of a Green
-function has zero trace after parallel transport. We combine this
-identity with the second variation of energy in a two-point maximum
-argument that avoids differentiating the distance at cut points.
-Outer approximation extends the estimate to nonsmooth convex surfaces.
-The double of a disk attains equality, and oblate ellipsoids approach
-the optimal ratio.
+We prove that a closed convex surface of area \(A\) and intrinsic
+diameter \(D\) satisfies \(A\leq(\pi/2)D^2\), with equality precisely
+for the double of a Euclidean disk. The inequality follows from a
+two-point maximum argument combining a trace identity for the Green
+function on a two-sphere with the second variation of energy.
+For rigidity, we study limits of almost maximizing pairs under smooth
+approximation. The midpoints of limiting pairs at distance less than
+\(D\) are centers of flat disks of radius \(D/2\).
+A measure on the limiting pairs singles out two disks with disjoint
+interiors, and a Laplacian comparison identifies their boundary
+arclengths. A convexity argument then rules out equality on the
+boundary of a three-dimensional convex body.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Gluing two copies of a Euclidean disk along their common boundary doubles
-the area and preserves the diameter. Alexandrov \cite{Alexandrov} conjectured
-that among closed convex surfaces of prescribed intrinsic diameter this
-construction gives the largest possible area.
+Gluing two copies of a Euclidean disk along their boundaries doubles the
+area and preserves the diameter. Alexandrov's isodiametric problem asks
+whether this construction gives the greatest possible area of a closed
+convex surface of prescribed intrinsic diameter, and whether it is the
+only extremizer \cite{Alexandrov,Shioya}.
 
-We take a \emph{closed convex surface} to be the boundary of a compact
-convex set with nonempty interior in \(\R^3\), or the double of a compact
-convex set with nonempty interior in \(\R^2\). In the latter case the two
-copies are identified along their boundaries. We write \(d\) for the
-intrinsic length metric and \(D=\sup_{x,y\in M}d(x,y)\) for its diameter.
-The area \(A\) is the usual surface area, measured by Euclidean
-\(\mathcal H^2\) on a convex boundary and by the sum of the two planar
-areas on a double.
+A \emph{convex body} in \(\R^n\) is a compact convex set with nonempty
+interior. By a \emph{closed convex surface} we mean either the boundary
+of a convex body in \(\R^3\) or the double of a planar convex body,
+formed by identifying the two copies of each boundary point. The
+distance \(d\) is the intrinsic length metric, and
+\(D=\sup_{x,y\in M}d(x,y)\). The area \(A\) is the Euclidean
+two-dimensional Hausdorff measure of the boundary in the first case
+and the sum of the two planar areas in the second.
 
 \begin{theorem}\label{thm:main}
 Every closed convex surface \(M\) satisfies
 \begin{equation}\label{eq:main}
-  A\leq \frac{\pi}{2}D^2.
+  A\leq\frac{\pi}{2}D^2.
 \end{equation}
-Equality holds for the double of a Euclidean disk. The constant
-\(\pi/2\) is optimal even among smooth strictly convex surfaces.
+Equality holds if and only if \(M\) is the double of a Euclidean disk
+of radius \(D/2\). In particular, the inequality is strict on the
+boundary of every convex body in \(\R^3\). The constant is optimal
+even among smooth strictly convex surfaces.
 \end{theorem}
 
-For smooth two-spheres of nonnegative Gaussian curvature, Calabi and
-Cao \cite{CalabiCao} obtained the bound \(A/D^2\leq 8/\pi\), and
-Shioya \cite[Corollary~2]{Shioya} improved the upper bound to
+For smooth two-spheres of nonnegative Gaussian curvature, Calabi and Cao
+\cite{CalabiCao} obtained \(A/D^2\leq8/\pi\), and Shioya
+\cite[Corollary~2]{Shioya} improved the upper bound to
 \((\sqrt{21}-3)\pi/2\). Freitas and Krej\v{c}i\v{r}\'{\i}k
-\cite{FreitasKrejcirik} proved the conjectured inequality for ellipsoids
+\cite{FreitasKrejcirik} proved the conjectured bound for ellipsoids
 using the cut locus of an umbilical point. Stehl\'{\i}k
-\cite[Theorem~1]{Stehlik} obtained \(A/D^2\leq 2\pi/3\) for all closed
-convex surfaces by averaging over the curvature measure.
+\cite[Theorem~1]{Stehlik} obtained \(A/D^2\leq2\pi/3\) for general
+closed convex surfaces by averaging over the curvature measure.
 
-To prove \eqref{eq:main} in the smooth case, we vary the endpoints of a
-minimizing geodesic with opposite unit velocities, identifying the tangent
-planes by parallel transport. Summed over two orthogonal directions, the
-second derivatives of a Green function \(G\) give \(-4\pi/A\). For
-\(\tfrac12 d^2-a\log d\), with \(a>D^2\), the corresponding derivatives
-of smooth lower supports sum to at least \(8\). Adding \(bG\) with
-\(b>a\) forces the maximum off the diagonal, where comparison gives
-\(8\leq4\pi b/A\).
+\subsection*{Outline of the proof}
+On a smooth sphere we vary the endpoints of a minimizing geodesic
+with opposite unit velocities, identifying their tangent planes by
+parallel transport. Summed over two orthogonal directions, the second
+derivatives of a logarithmic Green function \(G\) give \(-4\pi/A\).
+The corresponding sum for suitable smooth lower supports of
+\(\tfrac12 d^2-a\log d\) is at least \(8\) when \(a>D^2\). Adding
+\(bG\) with \(b>a\) forces the maximum off the diagonal. Comparison
+at that maximum gives \(8\leq4\pi b/A\), and we let \(b\downarrow D^2\).
 
-\section{A trace identity on the two-sphere}\label{sec:green}
+Smooth approximation transfers the bound to arbitrary convex bodies.
+Strictness requires a separate argument, since the ratios for smooth
+surfaces can converge to the sharp constant. Suppose a convex boundary
+attains equality and scale it to diameter one. Sections~\ref{sec:limit}
+and~\ref{sec:distance} put the approximations in common conformal
+coordinates and retain the error in Laplacian comparison as a measure.
+In Section~\ref{sec:midpoint}, a perturbation at a midpoint forces
+this measure, weighted by the squared distance, to vanish in a ball
+of radius \(1/2\).
+
+Each such ball is a flat disk. An analytic argument in
+Section~\ref{sec:finite} shows that there are only finitely many
+possible centers. A second perturbation gives a probability measure
+on limiting maximizing pairs with prescribed first marginal and
+distance distribution. The induced densities on the disks are harmonic.
+Unique continuation then forces the disks carrying positive mass to
+have disjoint interiors, so there are exactly two. Finally, we compare
+the boundary fluxes of squared distance on the two disks. The resulting
+arclength identification would force two distinct chords to coincide
+in \(\R^3\), a contradiction.
+
+\section{The inequality on a smooth two-sphere}\label{sec:smooth}
 
 Let \((M,g)\) be a smooth oriented Riemannian two-sphere of area \(A\).
-We use \(\Delta=\operatorname{div}\nabla\) and denote rotation by
-\(\pi/2\) in the positive direction by \(J\). All Hessians on \(M\times M\)
-are taken with respect to the product metric. Write
-\(\diag M=\{(x,x):x\in M\}\).
+We use \(\Delta=\operatorname{div}\nabla\) and let \(J\) denote rotation
+by \(\pi/2\) in the positive direction. Hessians on \(M\times M\) are taken with respect
+to the product metric.
 
 \begin{lemma}\label{lem:green}
-There is a smooth symmetric function
-\(G:(M\times M)\setminus\diag M\to\R\) such that
+There is a symmetric function \(G\), smooth off the diagonal, with
+\(\Delta_xG=\Delta_yG=-2\pi/A\) there and
 \begin{equation}\label{eq:log}
-  G(x,y)=\log d(x,y)+O(1)
-  \qquad\text{uniformly as }d(x,y)\to0.
+ G(x,y)=\log d(x,y)+O(1)\qquad\text{uniformly as }d(x,y)\to0.
 \end{equation}
-For every \(x\ne y\), every orientation-preserving linear isometry
-\(P:T_xM\to T_yM\), and every positively oriented orthonormal basis
-\((e_1,e_2)\) of \(T_xM\), one has
+For every orientation-preserving linear isometry \(P:T_xM\to T_yM\),
+\(x\ne y\), and positive orthonormal basis \((e_1,e_2)\) of \(T_xM\),
 \begin{equation}\label{eq:trace}
-  \sum_{i=1}^2 \nabla^2G\bigl((e_i,-Pe_i),(e_i,-Pe_i)\bigr)
-  =-\frac{4\pi}{A}.
+ \sum_{i=1}^2\nabla^2G\bigl((e_i,-Pe_i),(e_i,-Pe_i)\bigr)
+ =-\frac{4\pi}{A}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-By uniformization there is an orientation-preserving conformal
-diffeomorphism \(\Phi:M\to S^2\) onto the unit sphere. Write \(g_0\)
-for the pullback of the round metric and \(g=e^{2u}g_0\). Set
-\[
-  L(x,y)=\log|\Phi(x)-\Phi(y)|.
-\]
-Choose a stereographic chart compatible with the orientation and with
-pole distinct from both images. In the induced complex coordinates
-\(z,w\) of \(x,y\), respectively,
+By uniformization, identify \(M\) conformally with the unit sphere
+\(S\subset\R^3\) so that \(g=e^{2u}g_0\), where \(g_0\) is the round
+metric. Put \(L(x,y)=\log|x-y|\), where \(|x-y|\) is the chord length.
+In a common oriented stereographic chart, with coordinates \(z,w\)
+for \(x,y\), respectively,
 \begin{equation}\label{eq:stereo}
-  L=\log 2+\log|z-w|
-      -\tfrac12\log(1+|z|^2)-\tfrac12\log(1+|w|^2).
+ L=\log 2+\log|z-w|-\tfrac12\log(1+|z|^2)-\tfrac12\log(1+|w|^2).
 \end{equation}
-Since \(g_0=4|dz|^2/(1+|z|^2)^2\) and the Euclidean Laplacian of
-\(\log(1+|z|^2)\) is \(4/(1+|z|^2)^2\), we obtain, off the diagonal,
+Since \(g_0=4|dz|^2/(1+|z|^2)^2\) and the planar Laplacian of
+\(\log(1+|z|^2)\) is \(4/(1+|z|^2)^2\), the distributional identity is
 \[
-  \Delta_{g_0,x}L=-\tfrac12,
-  \qquad \Delta_{g,x}L=-\tfrac12 e^{-2u(x)}.
+ (\Delta_{0,x}L)\,\dd\omega=2\pi\delta_y-\tfrac12\,\dd\omega ,
 \]
-The function \(\tfrac12 e^{-2u}-2\pi/A\) has integral zero with
-respect to \(dA_g\), since \(e^{-2u}dA_g=dA_{g_0}\) and the round
-sphere has area \(4\pi\). The Poisson equation on the closed surface
-therefore admits a smooth solution \(h\) with
-\[
-  \Delta_g h=\tfrac12 e^{-2u}-\frac{2\pi}{A}.
-\]
-It follows that \(G(x,y)=L(x,y)+h(x)+h(y)\) satisfies
-\begin{equation}\label{eq:lap}
-  \Delta_xG=\Delta_yG=-\frac{2\pi}{A}
-  \qquad (x\ne y).
+where \(\Delta_0\) and \(\dd\omega\) refer to \(g_0\). Define
+\begin{equation}\label{eq:normalization}
+ h(x)=-\frac1A\int_S L(x,y)\,\dd A_g(y),\qquad
+ G(x,y)=L(x,y)+h(x)+h(y).
 \end{equation}
-In particular, \(G\) is a Green function with logarithmic singularity
-of coefficient one. Indeed, \(\log|z-w|\) contributes a point mass of
-weight \(2\pi\) to the distributional Laplacian. The round distance is
-uniformly comparable to both the chord length and \(d\), the latter by
-compactness. Since \(h\) is bounded, this proves \eqref{eq:log}.
+Then \(\Delta_0 h=\tfrac12-(2\pi/A)e^{2u}\), so \(h\) is smooth by
+elliptic regularity. The identity \(\Delta_g=e^{-2u}\Delta_0\) yields
+the asserted Laplacians. The chord length and the round distance are
+uniformly comparable, as are the round distance and \(d\). This proves
+the asymptotic formula in \eqref{eq:log}.
 
-For \(X\in T_xM\) and \(Y\in T_yM\), put
-\(H(X,Y)=\nabla^2G((X,0),(0,Y))\). The product connection has no
-mixed terms, and only \(\log|z-w|\) in \eqref{eq:stereo} contributes
-to this derivative. Thus
+Write \(H(X,Y)=\nabla^2 G((X,0),(0,Y))\). The product connection
+has no mixed terms. Only \(\log|z-w|\) in \eqref{eq:stereo} contributes,
+so
 \[
-  H(X,Y)=\operatorname{Re}\frac{dz(X)\,dw(Y)}{(z-w)^2},
-  \qquad H(JX,JY)=-H(X,Y),
+ H(X,Y)=\operatorname{Re}\frac{dz(X)\,dw(Y)}{(z-w)^2},
+ \qquad H(JX,JY)=-H(X,Y).
 \]
-where the second identity follows from complex linearity of \(dz\)
-and \(dw\). Since \(e_2=Je_1\) and \(PJ=JP\), the two terms in
-\(\sum_i H(e_i,Pe_i)\) cancel. By \eqref{eq:lap}, the left side of
-\eqref{eq:trace} is therefore
+Indeed, \(dz(JX)=i\,dz(X)\) and \(dw(JY)=i\,dw(Y)\).
+Since \(e_2=Je_1\) and \(PJ=JP\), the mixed terms cancel. The left
+side of \eqref{eq:trace} is therefore
 \[
-  \Delta_xG+\Delta_yG-2\sum_{i=1}^2 H(e_i,Pe_i)
-  =-\frac{4\pi}{A}.\qedhere
+ \Delta_xG+\Delta_yG-2\sum_{i=1}^2H(e_i,Pe_i)=-\frac{4\pi}{A}.
+ \qedhere
 \]
 \end{proof}
 
-\section{The two-point argument}\label{sec:smooth}
+\subsection*{Distance comparison along endpoint variations}
+Suppose now that \(K\geq0\). For \(x\ne y\), let \(r=d(x,y)\) and
+let \(\gamma:[0,1]\to M\) be any minimizing geodesic from \(x\)
+to \(y\) of speed \(r\). Write \(P_s\) for parallel transport from
+\(x\) to \(\gamma(s)\), and put
+\[
+ P=P_1,\qquad e_1=\dot\gamma(0)/r,\qquad e_2=Je_1.
+\]
+The endpoint curves are \(x_i(t)=\exp_x(te_i)\) and
+\(y_i(t)=\exp_y(-tPe_i)\). A smooth lower support along such a curve
+means a smooth function of \(t\) lying below the given function near
+zero, with equality at zero.
+
+\begin{lemma}\label{lem:variation}
+Let \(v=r^2/2\) and let \(f\) be smooth and decreasing near \(v\).
+Along the two endpoint curves the functions
+\(f(d(x_i(t),y_i(t))^2/2)\) admit smooth lower supports \(B_i\) with
+\begin{equation}\label{eq:radial}
+ \sum_{i=1}^2 B_i''(0)\geq 8 f'(v)+4r^2 f''(v).
+\end{equation}
+For fixed \(m\), the function \(d(m,\cdot)^2\) has smooth upper
+supports along any orthonormal pair of geodesic directions whose
+second derivatives sum to at most \(4\).
+\end{lemma}
+
+\begin{proof}
+Consider
+\[
+ \Gamma_i(s,t)=\exp_{\gamma(s)}\bigl(t(1-2s)P_se_i\bigr),\qquad
+ E_i(t)=\frac12\int_0^1|\partial_s\Gamma_i(s,t)|^2\,\dd s.
+\]
+By Cauchy--Schwarz,
+\[
+ \tfrac12d(x_i(t),y_i(t))^2\leq E_i(t),\qquad E_i(0)=v.
+\]
+For small \(|t|\) both quantities lie in the interval of monotonicity.
+Thus \(B_i(t)=f(E_i(t))\) is a lower support. This comparison remains
+valid at cut points, including conjugate endpoints. For a related
+two-point comparison see Andrews and Clutterbuck
+\cite[Section~2]{AndrewsClutterbuck}.
+
+The variational fields are \(V_i=(1-2s)P_se_i\), so
+\(\nabla_s V_i=-2P_se_i\). Since \(\dot\gamma=rP_se_1\),
+\[
+ E_i'(0)=\int_0^1\langle\nabla_sV_i,\dot\gamma\rangle\,\dd s
+ =-2r\langle e_i,e_1\rangle,\qquad
+ \sum_{i=1}^2\bigl(E_i'(0)\bigr)^2=4r^2.
+\]
+The curves in the \(t\)-direction are geodesics, hence the endpoint
+acceleration terms in the second variation vanish. We obtain
+\[
+ E_i''(0)=\int_0^1\!\left(
+ |\nabla_s V_i|^2-K(\gamma(s))
+ \bigl(r^2|V_i|^2-\langle V_i,\dot\gamma\rangle^2\bigr)
+ \right)\dd s.
+\]
+Only \(V_2\) contributes to the curvature term. Consequently
+\[
+ \sum_{i=1}^2 E_i''(0)
+ =8-r^2\int_0^1(1-2s)^2K(\gamma(s))\,\dd s\leq8.
+\]
+The chain rule and \(f'(v)\leq0\) give \eqref{eq:radial}.
+
+With one endpoint fixed at \(m\), use instead the fields \(sP_se_i\)
+along a minimizer starting at \(m\), choosing the basis by transport
+back from the moving endpoint. Twice the energy is now an upper
+support and its second derivative is at most \(2\) in each direction.
+At \(m\) the squared distance itself is smooth with Hessian \(2g\).
+\end{proof}
 
 \begin{proposition}\label{prop:smooth}
-Let \((M,g)\) be a smooth Riemannian two-sphere with Gaussian
-curvature \(K\geq0\). Its area \(A\) and diameter \(D\) satisfy
-\(A\leq(\pi/2)D^2\).
+A smooth Riemannian two-sphere of nonnegative Gaussian curvature,
+area \(A\) and diameter \(D\) satisfies \eqref{eq:main}.
 \end{proposition}
 
-To see why a logarithm enters the distance term, consider \(x,y\in\R^2\)
-with \(r=|x-y|>0\) and an orthonormal basis \((e_1,e_2)\).
-Replacing \((x,y)\) by \((x+te_i,y-te_i)\) changes \(x-y\) by \(2te_i\).
-Thus the sum of the two second derivatives of a radial function
-\(\psi(r)\) is four times its planar Laplacian. For
-\(\psi_a(r)=\tfrac12 r^2-a\log r\) we have
-\[
-  4\left(\psi_a''(r)+\frac{\psi_a'(r)}{r}\right)=8,
-  \qquad
-  \psi_a'(r)=r-\frac{a}{r}.
-\]
-Choosing \(a>D^2\) makes \(\psi_a\) decreasing on \((0,D]\) without
-changing the sum. Under the hypothesis \(K\geq0\), this monotonicity
-ensures that the curvature contribution to the sum is nonnegative.
-
 \begin{proof}
-Fix \(D^2<a<b\) and let \(G\) be as in Lemma~\ref{lem:green}.
-On the complement of the diagonal define
-\begin{equation}\label{eq:test}
-  F(x,y)=\tfrac12 d(x,y)^2-a\log d(x,y)+bG(x,y).
-\end{equation}
-By \eqref{eq:log}, \(F(x,y)=(b-a)\log d(x,y)+O(1)\) tends uniformly
-to \(-\infty\) at the diagonal. Compactness therefore gives a maximizing
-pair \((p,q)\) with \(p\ne q\). Set \(r=d(p,q)\), and choose any
-minimizing geodesic \(\gamma:[0,1]\to M\) from \(p\) to \(q\) with
-\(|\dot\gamma|=r\). Let \(P_s\) be parallel transport from \(p\) to
-\(\gamma(s)\) along \(\gamma\), and put
+For \(D^2<a<b\) define, off the diagonal,
 \[
-  P=P_1,\qquad e_1=\dot\gamma(0)/r,\qquad e_2=Je_1.
+ F(x,y)=\tfrac12d(x,y)^2-a\log d(x,y)+bG(x,y).
 \]
-
-\medskip
-\noindent\emph{Comparison at the cut locus.}
-For \(i=1,2\), define
+By \eqref{eq:log}, \(F=(b-a)\log d+O(1)\) tends uniformly to
+\(-\infty\) at the diagonal. Compactness gives a maximizing pair of
+distinct points. The distance term is \(f(d^2/2)\), where
 \[
-  \Gamma_i(s,t)=\exp_{\gamma(s)}\bigl(t(1-2s)P_se_i\bigr)
+ f(v)=v-\frac a2\log(2v),\qquad
+ f'(v)=1-\frac{a}{2v},\qquad f'(v)+vf''(v)=1.
 \]
-and let \(E_i(t)\) be the energy of \(s\mapsto\Gamma_i(s,t)\), given by
+The logarithm makes \(f\) decreasing for \(0<v\leq D^2/2\) while
+leaving the right side of \eqref{eq:radial} equal to \(8\).
+Apply Lemma~\ref{lem:variation} at the maximizing pair. Adding \(bG\)
+along the product geodesics gives two smooth lower supports of \(F\),
+each with a local maximum at zero. Parallel transport preserves
+orientation, so \eqref{eq:trace} implies
 \[
-  E_i(t)=\frac12\int_0^1|\partial_s\Gamma_i(s,t)|^2\,ds.
+ 0\geq 8-\frac{4\pi b}{A}.
 \]
-The endpoints move along the geodesics
-\[
-  p_i(t)=\exp_p(te_i),\qquad q_i(t)=\exp_q(-tPe_i).
-\]
-The distance between them is at most the length of the varied curve.
-By Cauchy--Schwarz and the constant speed of the original minimizer,
-\[
-  \tfrac12 d(p_i(t),q_i(t))^2\leq E_i(t),
-  \qquad E_i(0)=\tfrac12 r^2.
-\]
-Since \(0<r^2<a\), continuity ensures that for all sufficiently small
-\(|t|\) both sides of the inequality lie in \((0,a/2)\).
-
-Writing \(\psi_a(r)=f(r^2/2)\), we obtain
-\[
-  f(v)=v-\frac a2\log(2v),\qquad f'(v)=1-\frac{a}{2v}.
-\]
-Since \(f\) decreases on \((0,a/2)\), applying it reverses the energy
-inequality. Thus the smooth function
-\(B_i(t)=f(E_i(t))+bG(p_i(t),q_i(t))\) satisfies
-\begin{equation}\label{eq:contact}
-  B_i(t)\leq F(p_i(t),q_i(t))\leq F(p,q)=B_i(0).
-\end{equation}
-Consequently \(B_i''(0)\leq0\). This argument applies even if the
-minimizer is nonunique or \(p\) and \(q\) are conjugate along \(\gamma\).
-For a related use of geodesic variations in a two-point comparison,
-see Andrews and Clutterbuck \cite[Section~2]{AndrewsClutterbuck}.
-
-\medskip
-\noindent\emph{First and second variations.}
-The variational fields and their covariant derivatives are
-\[
-  V_i(s)=\partial_t\Gamma_i(s,0)=(1-2s)P_se_i,
-  \qquad \nabla_sV_i=-2P_se_i.
-\]
-Since \(\dot\gamma(s)=rP_se_1\), the first variation gives
-\[
-  E_i'(0)=\int_0^1\langle\nabla_sV_i,\dot\gamma\rangle\,ds
-          =-2r\langle e_i,e_1\rangle.
-\]
-In particular,
-\begin{equation}\label{eq:first}
-  E_1'(0)=-2r,\qquad E_2'(0)=0,\qquad
-  \sum_{i=1}^2\bigl(E_i'(0)\bigr)^2=4r^2.
-\end{equation}
-For each fixed \(s\), the curve \(t\mapsto\Gamma_i(s,t)\) is an affinely
-parametrized geodesic. The endpoint acceleration terms in the second
-variation of energy therefore vanish. With the curvature convention
-\[
-  \langle R(U,T)T,U\rangle=K\bigl(|U|^2|T|^2-\langle U,T\rangle^2\bigr),
-\]
-the second variation formula becomes
-\[
-  E_i''(0)=\int_0^1\!
-    \bigl(|\nabla_sV_i|^2-\langle R(V_i,\dot\gamma)\dot\gamma,V_i\rangle
-    \bigr)\,ds.
-\]
-Both fields satisfy \(|\nabla_sV_i|^2=4\). The curvature term vanishes
-for the tangential field \(V_1\). For the normal field \(V_2\) it is
-\(r^2(1-2s)^2K(\gamma(s))\). Hence
-\begin{equation}\label{eq:energy}
-  \sum_{i=1}^2 E_i''(0)=8-r^2 I_\gamma,
-  \qquad
-  I_\gamma=\int_0^1(1-2s)^2 K(\gamma(s))\,ds\geq0.
-\end{equation}
-
-\medskip
-\noindent\emph{The trace at the maximum.}
-Each pair \((p_i(t),q_i(t))\) traces a product geodesic with initial
-velocity \((e_i,-Pe_i)\). Since parallel transport preserves orientation,
-\eqref{eq:trace} gives
-\begin{equation}\label{eq:Gvariation}
-  \left.\sum_{i=1}^2\frac{d^2}{dt^2}G(p_i(t),q_i(t))\right|_{t=0}
-      =-\frac{4\pi}{A}.
-\end{equation}
-Set \(v=r^2/2\), the common initial energy. By \eqref{eq:contact},
-the chain rule, and \eqref{eq:Gvariation},
-\[
-  0\geq \sum_{i=1}^2 B_i''(0)
-  =f'(v)\sum_{i=1}^2 E_i''(0)
-    +f''(v)\sum_{i=1}^2\bigl(E_i'(0)\bigr)^2-\frac{4\pi b}{A}.
-\]
-Since \(f''(v)=a/(2v^2)\), we have \(f'(v)+vf''(v)=1\).
-Substitution of \eqref{eq:first} and \eqref{eq:energy} now yields
-\begin{align*}
-  0\ \geq\ \sum_{i=1}^2 B_i''(0)
-    &= f'(v)(8-r^2I_\gamma)+4r^2 f''(v)-\frac{4\pi b}{A}\\
-    &= 8\bigl(f'(v)+vf''(v)\bigr)+(a-r^2)I_\gamma-\frac{4\pi b}{A}\\
-    &= 8+(a-r^2)I_\gamma-\frac{4\pi b}{A}.
-\end{align*}
-The curvature contribution \((a-r^2)I_\gamma\) is nonnegative, since
-\(r^2\leq D^2<a\) and \(K\geq0\). We conclude that
-\[
-  8\leq \frac{4\pi b}{A}, \qquad\text{or equivalently}\qquad
-  A\leq\frac{\pi b}{2}.
-\]
-For every \(b>D^2\) we can choose \(a\) between \(D^2\) and \(b\)
-in \eqref{eq:test}. Letting \(b\downarrow D^2\) proves the proposition.
+Thus \(A\leq\pi b/2\). For every \(b>D^2\) we can choose \(a\) between
+\(D^2\) and \(b\). Letting \(b\downarrow D^2\) gives the result.
 \end{proof}
 
-\newpage
-\section{Convex boundaries without regularity assumptions}\label{sec:convex}
+\section{Approximation and the conformal limit}\label{sec:limit}
 
-We approximate a convex body \(C\subset\R^3\) from the outside by
-smooth strictly convex bodies. To control their intrinsic diameters
-we use the following monotonicity property.
-
-\begin{lemma}\label{lem:projection}
-If \(C_1\subseteq C_2\) are compact convex bodies with nonempty
-interiors, then
+\subsection{Monotonicity and approximation}
+If \(C_1\subseteq C_2\) are convex bodies in \(\R^3\), then
+\begin{equation}\label{eq:inclusion}
+ A(\partial C_1)\leq A(\partial C_2),\qquad
+ D(\partial C_1)\leq D(\partial C_2).
+\end{equation}
+Indeed, the nearest-point projection \(\Pi\) onto \(C_1\) is
+\(1\)-Lipschitz in the ambient Euclidean metric. The characterization
+\(\Pi(y)=x\) for \(x\in C_1\) is
+\(\langle y-x,z-x\rangle\leq0\) for every \(z\in C_1\).
+Applying it twice gives
 \[
-  A(\partial C_1)\leq A(\partial C_2),
-  \qquad D(\partial C_1)\leq D(\partial C_2).
+ |\Pi(y)-\Pi(y')|^2\leq\langle y-y',\Pi(y)-\Pi(y')\rangle.
 \]
+No point of \(\partial C_2\) lies inside \(C_1\), so \(\Pi\) maps
+\(\partial C_2\) into \(\partial C_1\). For \(x\in\partial C_1\)
+take any outward supporting unit normal \(n\). The last point
+\(y=x+tn\) of this ray in \(C_2\), possibly with \(t=0\), projects
+to \(x\). Thus the restriction is onto. It increases neither
+two-dimensional Hausdorff measure nor the length of any rectifiable
+curve, proving both assertions.
+
+Translate a given convex body \(C\) so that
+\(r_0\B\subset C\subset R_0\B\), where \(r_0>0\) and \(\B\) is the
+closed unit ball. Let \(\delta_C\) be the Euclidean distance to \(C\)
+and let \(\eta_\varepsilon\) be a nonnegative smooth mollifier of
+integral one supported in \(\varepsilon\B\). Put
+\[
+ u_\varepsilon(x)=(\delta_C*\eta_\varepsilon)(x)+\varepsilon|x|^2,
+ \qquad C^\varepsilon=\{u_\varepsilon\leq\varepsilon(2+R_0^2)\}.
+\]
+Convexity and the Lipschitz bound for \(\delta_C\) give
+\[
+ \nabla^2 u_\varepsilon\geq 2\varepsilon\,\mathrm{Id},
+ \qquad |\delta_C*\eta_\varepsilon-\delta_C|\leq\varepsilon.
+\]
+On \(C\) we have \(u_\varepsilon\leq\varepsilon(1+R_0^2)\).
+The defining level is above the minimum of a coercive strictly convex
+function and hence is compact and regular. Its second fundamental
+form with the outward normal is the tangential restriction of
+\(\nabla^2u_\varepsilon/|\nabla u_\varepsilon|\), with the convention
+\(\mathrm{II}(X,X)=\langle D_X n,X\rangle\). The boundary is a smooth
+sphere of positive Gaussian curvature. Moreover,
+\begin{equation}\label{eq:sandwich}
+ C\subset C^\varepsilon
+ \subset C+\varepsilon(3+R_0^2)\B
+ \subset (1+c_0\varepsilon)C,\qquad c_0=\frac{3+R_0^2}{r_0}.
+\end{equation}
+Here the last inclusion uses \(C+\lambda C=(1+\lambda)C\) for
+\(\lambda\geq0\). By \eqref{eq:inclusion}, areas and intrinsic diameters
+converge to those of \(\partial C\). Applying
+Proposition~\ref{prop:smooth} to \(\partial C^\varepsilon\) and taking
+the limit proves \eqref{eq:main} for \(\partial C\).
+
+\subsection{A common parametrization}
+For the rigidity argument suppose, toward a contradiction, that
+\(\partial C\) attains equality. After scaling we have
+\begin{equation}\label{eq:equality}
+ D=1,\qquad A=\frac{\pi}{2}.
+\end{equation}
+Rescale a sequence of the preceding approximations about the origin to
+obtain smooth positively curved boundaries \(M_j=\partial C_j\) with
+\(D_j=1\), \(A_j\to A\). By \eqref{eq:sandwich},
+\[
+ (1-\varepsilon_j)C\subset C_j\subset(1+\varepsilon_j)C,
+ \qquad \varepsilon_j\downarrow0.
+\]
+Pass to subsequences as needed, keeping the index \(j\).
+
+Let \(R_j:S\to M_j\) and \(R:S\to\partial C\) be the radial
+parametrizations. They are uniformly bi-Lipschitz for the round and
+intrinsic distances. In fact, a common inner ball of radius \(a>0\)
+bounds the Lipschitz constant of the gauges
+\(p_j(x)=\inf\{\lambda>0:x\in\lambda C_j\}\) by \(1/a\), by
+subadditivity. A common outer ball bounds these gauges away from zero
+on \(S\). Thus \(R_j(x)=x/p_j(x)\) is uniformly Lipschitz, also for
+intrinsic distances by mapping round arcs. The inverses are restrictions
+of the uniformly Lipschitz radial projection on \(\{|x|\geq a\}\).
+The same estimates apply to \(R\) and to the two dilates of \(R\).
+
+The inclusions give \(R_j=R+O(\varepsilon_j)\) uniformly. They also
+give uniform convergence of the pulled-back distances. Indeed, project
+\((1+\varepsilon_j)\partial C\) onto \(M_j\) by nearest points.
+The image of \((1+\varepsilon_j)R(x)\) is within \(O(\varepsilon_j)\)
+of \(R_j(x)\) first in Euclidean and then in intrinsic distance, by the
+uniform radial bounds. Projecting curves gives the upper comparison.
+Projecting \(M_j\) onto \((1-\varepsilon_j)\partial C\) gives the
+lower comparison with the same order of error.
+
+Choose orientation-preserving conformal parametrizations
+\(X_j:S\to M_j\) and precompose with M\"obius transformations so that
+\(R_j^{-1}X_j\) fixes three prescribed distinct points of \(S\).
+The radial bounds imply that these self-maps are uniformly
+quasiconformal. The compactness theorem for normalized quasiconformal
+maps \cite[Section~3.1]{Martin} gives uniform convergence along a
+subsequence, also for the inverses, to mutually inverse homeomorphisms.
+It follows that \(X_j\to X:S\to\partial C\) uniformly, with \(X\) a
+homeomorphism. Write
+\[
+ g_j=X_j^*g_{M_j}=\rho_j^2g_0,\quad u_j=\log\rho_j,\quad
+ \dd\alpha_j=\rho_j^2\,\dd\omega,\quad \dd\kappa_j=K_j\,\dd\alpha_j.
+\]
+Let \(d_j\) be the distance of \(g_j\) and \(d\) the intrinsic distance
+of \(\partial C\) pulled back by \(X\). The radial comparison implies
+\begin{equation}\label{eq:uniform}
+ d_j\longrightarrow d\qquad\text{uniformly on }S\times S .
+\end{equation}
+In particular \(d\) induces the given topology and is a geodesic
+metric, as is also seen by passing to limits of constant-speed
+minimizers. Balls without a subscript will refer to \(d\).
+
+\subsection{Compactness of the area densities}
+By Gauss--Bonnet the nonnegative measures \(\kappa_j\) have mass
+\(4\pi\). Pass to a weak limit \(\kappa\). Write \(d_0\) for round
+distance and set \(\D f=(\Delta_0 f)\,\dd\omega\) in the distributional
+sense. In any conformal chart this is the planar distributional
+Laplacian with respect to coordinate area. The curvature equation
+\(-\D u_j=\kappa_j-\dd\omega\) and the formula for \(L\) give
+\begin{equation}\label{eq:potential}
+ u_j(x)=c_j+\frac1{2\pi}\int_S\log\frac2{|x-y|}\,\dd\kappa_j(y)
+\end{equation}
+for constants \(c_j\).
+
+\begin{lemma}\label{lem:density}
+After passage to a subsequence, for some \(p>1\) we have
+\begin{equation}\label{eq:densities}
+ u_j\longrightarrow u\text{ in }L^1(S),\qquad
+ \rho_j^2\longrightarrow \rho^2=e^{2u}\text{ in }L^p(S,\dd\omega).
+\end{equation}
+There is a constant \(c>0\) with
+\begin{equation}\label{eq:lower}
+ \rho_j\geq c,\qquad \rho\geq c,\qquad d_j\geq c\,d_0,\qquad d\geq c\,d_0.
+\end{equation}
+For the pointwise representative of \(u\) given by the limiting
+potential in \eqref{eq:potential}, we have
+\(\liminf_j u_j(x_j)\geq u(x)\) whenever \(x_j\to x\).
 \end{lemma}
 
 \begin{proof}
-Let \(\Pi:\R^3\to C_1\) be the nearest-point projection.
-Recall that \(\Pi(y)=x\) precisely when \(x\in C_1\) and
-\[
-  \langle y-x,z-x\rangle\leq0\qquad\text{for all }z\in C_1.
-\]
-Applying this criterion at \(y\) and \(y'\), with \(z=\Pi(y')\) and
-\(z=\Pi(y)\), respectively, and adding yields
-\[
-  |\Pi(y)-\Pi(y')|^2
-  \leq\langle y-y',\Pi(y)-\Pi(y')\rangle.
-\]
-Thus \(\Pi\) is \(1\)-Lipschitz in the Euclidean metric.
+The kernel in \eqref{eq:potential} is nonnegative, so the bounded
+areas give an upper bound on \(c_j\). Suppose
+\(U\Subset V\) are open and \(\kappa(\overline V)<2\pi\).
+For large \(j\), \(m_j=\kappa_j(V)/(2\pi)\leq m<1\).
+The part of the potential from \(S\setminus V\) is bounded on \(U\).
+Choose \(p_0>1\) with \(p_0m<1\). Jensen's inequality applied to
+\(\kappa_j|_V/\kappa_j(V)\) bounds the exponential of \(2p_0\)
+times the remaining potential by the average of
+\((2/|x-y|)^{2p_0m}\). The zero-mass case is immediate.
+This kernel is integrable in \(x\) uniformly in \(y\), hence
+\begin{equation}\label{eq:jensen}
+ \sup_j\int_U e^{2p_0(u_j-c_j)}\,\dd\omega<\infty.
+\end{equation}
 
-No point of \(\partial C_2\) lies in the interior of \(C_1\), so
-\(\Pi\) maps \(\partial C_2\) into \(\partial C_1\).
-For surjectivity, take \(x\in\partial C_1\) and an outward unit
-supporting normal \(n\) at \(x\). Let \(y=x+tn\) be the last point
-of the ray in \(C_2\), allowing \(t=0\). Then \(y\in\partial C_2\)
-and \(\langle y-x,z-x\rangle\leq0\) for all \(z\in C_1\), so
-\(\Pi(y)=x\).
+First choose one nonempty such \(U\) around a nonatomic point of
+\(\kappa\). By \eqref{eq:uniform}, \(U\) contains a \(d_j\)-ball of
+fixed radius \(\delta>0\) for all large \(j\). Bishop--Gromov comparison
+with radius \(1+\epsilon\), followed by \(\epsilon\downarrow0\), gives
+\(\alpha_j(U)\geq A_j\delta^2\). Together with \eqref{eq:jensen}
+this bounds \(c_j\) below. We may thus assume \(c_j\to c_*\).
 
-Since \(\Pi\) does not increase \(\mathcal H^2\), this proves the area
-inequality. Every rectifiable curve in \(\partial C_2\)
-projects to a curve of no greater length in \(\partial C_1\).
-Taking infima over curves shows that the restriction of \(\Pi\) is
-also \(1\)-Lipschitz for the intrinsic metrics. Surjectivity gives the
-diameter inequality.
+Truncating the logarithmic kernel from above gives continuous kernels
+whose potentials converge uniformly by weak convergence and compactness.
+The tails have \(L^1(\dd\omega)\) norms tending to zero uniformly in
+the pole. This proves \(L^1\) convergence to
+\[
+ u(x)=c_*+\frac1{2\pi}\int_S\log\frac2{|x-y|}\,\dd\kappa(y).
+\]
+The same truncations give the asserted lower limit at moving points,
+and the lower bound for \(c_j\) gives \eqref{eq:lower}.
+Passing to almost everywhere convergence, Fatou's lemma gives
+\(\int_S e^{2u}\,\dd\omega<\infty\). An atom of \(\kappa\) of mass
+at least \(2\pi\) at \(y\) would force \(e^{2u}\geq c'|x-y|^{-2}\),
+which is impossible. Thus a finite cover by sets as in
+\eqref{eq:jensen} gives a global bound for \(\rho_j^2\) in some
+\(L^{p_0}\), \(p_0>1\). Uniform integrability gives strong convergence
+in \(L^p\) for \(1<p<p_0\).
 \end{proof}
 
-\begin{proof}[Proof of Theorem~\ref{thm:main} for convex boundaries]
-Translate \(C\) so that \(\rho\B\subset C\subset R\B\) for some
-\(0<\rho<R\), where \(\B\) is the closed unit ball. The Euclidean
-distance function \(\delta_C=\dist(\,\cdot\,,C)\) is convex and
-\(1\)-Lipschitz. For \(\varepsilon>0\), let \(\eta_\varepsilon\) be
-a nonnegative smooth mollifier of integral one supported in
-\(\varepsilon\B\), and set
+Put \(\dd\alpha=\rho^2\,\dd\omega\). In particular, \(\alpha\) has
+full support, \(\alpha(S)=\pi/2\), and \(-\D u=\kappa-\dd\omega\).
+
+\begin{lemma}\label{lem:local}
+For every \(m\in S\) the function \(r_m=d(m,\cdot)\) is in \(W^{1,2}(S)\)
+and satisfies \(|\nabla_0r_m|\leq\rho\) almost everywhere.
+On any open set where \(\rho^2\) agrees almost everywhere with a
+smooth positive function, \(d\) is locally the distance of the smooth
+metric \(g=\rho^2g_0\). On such a set \(\kappa=K_g\,\dd\alpha\).
+\end{lemma}
+
+\begin{proof}
+The distance functions \(d_j(m,\cdot)\) converge uniformly and satisfy
+\(|\nabla_0 d_j(m,\cdot)|=\rho_j\) almost everywhere. Weak compactness
+in \(W^{1,2}\) and lower semicontinuity of the Dirichlet integral
+against each nonnegative smooth weight give the gradient bound by
+\eqref{eq:densities}.
+
+On the specified open set, \(u\) has a smooth representative.
+The distributional curvature equation then gives \(\kappa=K_g\,\dd\alpha\).
+The potential representative agrees everywhere with the smooth one,
+since the local smooth density gives a continuous logarithmic
+potential and the contribution from outside a larger neighborhood
+is smooth. The lower limit in Lemma~\ref{lem:density} now implies
+\(\rho_j\geq\rho-o(1)\) uniformly on compact subsets.
+
+In a relatively compact convex normal neighborhood for \(g\), the
+gradient bound makes each continuous \(r_m\) locally \(1\)-Lipschitz
+for \(g\), by the local Sobolev gradient criterion. Integrating this
+bound along short geodesics gives \(d\leq d_g\) locally.
+For the reverse comparison, take both endpoints sufficiently close to
+the center of the neighborhood. By \eqref{eq:lower}, any curve leaving
+it has length bounded below by a fixed positive number for all \(g_j\).
+By \eqref{eq:uniform} and continuity of \(d\), the minimizing \(g_j\)
+curves stay in the neighborhood for large \(j\). Comparing their
+lengths by the uniform lower bound for \(\rho_j\) on its closure
+gives \(d\geq d_g\) locally.
+\end{proof}
+
+\section{Laplacians of distance functions}\label{sec:distance}
+
+Two identities will keep track of both curvature and the cut locus
+under the convergence in Section~\ref{sec:limit}.
+
+\begin{lemma}\label{lem:distance}
+For each \(m\in S\) there is a nonnegative finite measure \(P_m\)
+such that, in distributions,
+\begin{equation}\label{eq:distance}
+ \D\log r_m=2\pi\delta_m-P_m,\qquad
+ \D r_m^2=4\,\dd\alpha-2r_m^2 P_m.
+\end{equation}
+Its mass and second moment are
+\begin{equation}\label{eq:moments}
+ P_m(S)=2\pi,\qquad \int_S r_m^2\,\dd P_m=\pi.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First fix \(j\) and write \(r=d_j(m,\cdot)\). Use geodesic polar
+coordinates \((r,\theta)\) about \(m\) up to the cut time
+\(\ell(\theta)\). The area element is \(J(r,\theta)\,\dd r\,\dd\theta\),
+where \(J_{rr}+K_jJ=0\), \(J(0,\theta)=0\) and \(J_r(0,\theta)=1\).
+Thus \(q=J/r\) decreases weakly from \(1\), by concavity of \(J\)
+before the cut time.
+
+Let \(P_{m,j}\) be the pushforward under the polar exponential map
+of the nonnegative measure
 \[
-  u_\varepsilon(x)=(\delta_C*\eta_\varepsilon)(x)+\varepsilon|x|^2,
-  \qquad C_\varepsilon=\{u_\varepsilon\leq\varepsilon(2+R^2)\}.
+ -\partial_r q\,\dd r\,\dd\theta
+ \quad(0<r<\ell(\theta)),\qquad
+ q(\ell(\theta),\theta)\,\dd\theta
+ \quad(r=\ell(\theta)),
 \]
-Convolution preserves convexity, and the Lipschitz bound gives
+using the one-sided value at the endpoint. For a smooth test function
+\(\varphi\), the weak Laplacian of \(\log r\) paired with \(\varphi\)
+is
 \[
-  \nabla^2u_\varepsilon\geq 2\varepsilon\,\mathrm{Id},
+ -\int_0^{2\pi}\!\int_0^{\ell(\theta)}
+       q(r,\theta)\,\partial_r\varphi(r,\theta)\,\dd r\,\dd\theta
+ =2\pi\varphi(m)-\int_S\varphi\,\dd P_{m,j}.
+\]
+Here the cut locus has zero area, and the gradient of \(\log r\)
+is locally integrable at the pole. For \(r^2\) the corresponding
+factor is \(2rJ=2r^2q\). Integration by parts gives
+\(4\,\dd\alpha_j-2r^2P_{m,j}\), including the endpoint term.
+Conformal invariance of the Dirichlet integral identifies both weak
+Laplacians with \(\D\).
+
+In particular \(P_{m,j}(S)=2\pi\). Take a weakly convergent subsequence.
+Since \(c\,d_0(m,\cdot)\leq r\leq1\), uniform distance convergence
+also gives convergence of the logarithms in \(L^1(\dd\omega)\).
+Together with \eqref{eq:densities} this yields \eqref{eq:distance}.
+The first identity determines the weak limit uniquely. Testing both
+identities against \(1\) gives \eqref{eq:moments}, since
+\(2\alpha(S)=\pi\).
+\end{proof}
+
+Define the nonnegative measure
+\begin{equation}\label{eq:mu}
+ \mu_m=4\,\dd\alpha-\D r_m^2=2r_m^2 P_m.
+\end{equation}
+We will show that it vanishes near the midpoint of every limiting
+maximizing pair of distance less than one.
+
+\section{Maximizing pairs and their midpoints}\label{sec:midpoint}
+
+\subsection{Passage to the limit}
+Use \eqref{eq:normalization} on \(S\) with \(\alpha_j,A_j\) to define
+\(h_j,G_j\), and with \(\alpha,A\) to define \(h,G\). Since
+\(\|L(x,\cdot)\|_{L^{p/(p-1)}(\dd\omega)}\) is uniformly bounded,
+\eqref{eq:densities} implies \(h_j\to h\) uniformly. On any smooth
+region identified in Lemma~\ref{lem:local}, \(h\) is smooth by
+\(\Delta_0 h=\tfrac12-(2\pi/A)\rho^2\). In particular, off the
+diagonal in these regions,
+\begin{equation}\label{eq:greenlimit}
+ G(x,y)=L(x,y)+h(x)+h(y),\qquad
+ \Delta_{g,x}G=\Delta_{g,y}G=-\frac{2\pi}{A}=-4.
+\end{equation}
+The mixed derivative cancellation in Lemma~\ref{lem:green} holds
+there as well.
+
+Choose \(1<a_j<b_j\) with \(a_j,b_j\to1\) and put
+\begin{equation}\label{eq:Fj}
+ F_j=\tfrac12d_j^2-a_j\log d_j+b_jG_j,\qquad
+ \sigma_j=\max_{x\ne y}F_j(x,y).
+\end{equation}
+Each maximum exists by the smooth argument. The maxima are bounded
+above, since
+\[
+ -a_j\log d_j+b_j L
+ =a_j\log\frac{|x-y|}{d_j(x,y)}+(b_j-a_j)\log|x-y|
+\]
+is bounded above by \eqref{eq:lower}. Evaluation at a fixed distinct
+pair bounds them below. Pass to a subsequence with \(\sigma_j\to\sigma\).
+
+Let \(\mathcal C\subset S\times S\) consist of the limits of sequences
+\begin{equation}\label{eq:near}
+ (x_k,y_k)\to(x,y),\qquad j_k\uparrow\infty,\qquad x_k\ne y_k,
+ \qquad \sigma_{j_k}-F_{j_k}(x_k,y_k)\to0.
+\end{equation}
+This set is nonempty and compact by a diagonal selection. It may
+contain diagonal pairs. Off the diagonal, local uniform convergence
+gives
+\begin{equation}\label{eq:limitF}
+ F=\tfrac12d^2-\log d+G\leq\sigma,\qquad
+ (x,y)\in\mathcal C\ \Longleftrightarrow\ F(x,y)=\sigma .
+\end{equation}
+The lower bound on the sum of second derivatives of supports for
+\(F_j\), along the variations of Lemma~\ref{lem:variation}, is
+\[
+ \lambda_j=8-\frac{4\pi b_j}{A_j}\longrightarrow0.
+\]
+
+\subsection{The midpoint perturbation}
+The following lemma converts near equality of the two-point variation
+bound into a local equality for the Laplacian of squared distance.
+
+\begin{lemma}\label{lem:midpoint}
+Let \((p,q)\in\mathcal C\) with \(d(p,q)<1\). Let \(m\) be any
+midpoint of a minimizing path from \(p\) to \(q\), taking \(m=p\)
+if \(p=q\). Then \(\mu_m\) vanishes on \(B(m,1/2)\).
+For every \(x\) in that ball there exists \(y\in S\) such that
+\begin{equation}\label{eq:mid}
+ (x,y)\in\mathcal C,\qquad d(m,x)=d(m,y)=\tfrac12d(x,y).
+\end{equation}
+In particular \((m,m)\in\mathcal C\).
+\end{lemma}
+
+\begin{proof}
+Take a subsequence and pairs \((p_j,q_j)\) realizing
+\eqref{eq:near} for \((p,q)\). For variable \(x,y\) write
+\(r=d_j(x,y)\), \(l_x=d_j(m,x)\), \(l_y=d_j(m,y)\) and put
+\[
+ N_j(x,y)=\frac{r^2}{4}-\frac{l_x^2+l_y^2}{2}.
+\]
+The inequalities \(r\leq l_x+l_y\) and
+\((l_x+l_y)^2\leq2(l_x^2+l_y^2)\) give \(N_j\leq0\).
+Moreover \(N_j(p_j,q_j)\to0\).
+
+\medskip
+\noindent\emph{Localization.}
+Choose a connected smooth domain \(\Omega\) and positive numbers
+\(b,R\) with
+\[
+ p\in\Omega,\qquad \overline\Omega\subset B(m,b),\qquad
+ 2b<R<1.
+\]
+We may include in \(\Omega\) any prescribed compact subset of
+\(B(m,1/2)\), choosing \(b\) sufficiently close to \(1/2\). Indeed,
+the balls are path connected, and one can take a smooth relatively
+compact neighborhood of a connected compact set joining a finite
+cover of the prescribed set to \(p\) inside the ball.
+
+Suppose \(v_j\) are continuous on \(\overline\Omega\), vanish on
+\(\partial\Omega\), and converge uniformly to \(v\) with \(v(p)>0\).
+For small \(\eta,\epsilon>0\) set
+\begin{equation}\label{eq:localize}
+ Z_j=N_j+\eta v_j(x)+\epsilon(r^2-R^2),
+ \qquad x\in\overline\Omega,\quad r\leq R .
+\end{equation}
+On \(x\in\partial\Omega\) we have \(Z_j\leq0\). On \(r=R\),
+\(l_y\geq R-l_x\) and \(l_x\leq b+o(1)<R/2\), hence
+\(N_j\leq-(R/2-l_x)^2\). Choose \(0<\eta<1/2\) small enough that
+\(Z_j\leq0\) there too. Then choose \(\epsilon>0\) so small that
+\(Z_j(p_j,q_j)\geq c_1>0\) for all sufficiently large \(j\).
+These pairs lie in the interior of the indicated region since
+\(d(p,q)=2d(m,p)<2b\).
+
+Choose \(t_j>0\) tending to zero sufficiently slowly that
+\begin{equation}\label{eq:scale}
+ \sigma_j-F_j(p_j,q_j)+|\lambda_j|=o(t_j).
+\end{equation}
+The value of \(F_j+t_jZ_j\) at \((p_j,q_j)\) exceeds \(\sigma_j\)
+for large \(j\). Since \(F_j\) tends to \(-\infty\) at the diagonal,
+the perturbed maximum occurs at an interior pair \((x_j,y_j)\) off
+the diagonal. At this pair
+\begin{equation}\label{eq:localmax}
+ Z_j(x_j,y_j)>0,\qquad 0\leq\sigma_j-F_j(x_j,y_j)=O(t_j).
+\end{equation}
+In the following two applications the full radial part, in
+\(v_0=r^2/2\), is
+\[
+ f_j(v_0)=v_0-\tfrac{a_j}2\log(2v_0)
+            +2t_j(\tfrac14+\epsilon)v_0.
+\]
+It is decreasing for \(0<r\leq R<1\) when \(j\) is large. Applying
+\eqref{eq:radial} to this combined function gives the lower bound
+\(8+16t_j(\tfrac14+\epsilon)\).
+
+\medskip
+\noindent\emph{Vanishing of the measure.}
+If \(\mu_m(B(m,1/2))>0\), choose \(\Omega\) with
+\(\mu_m(\Omega)>0\). Solve
+\[
+ \Delta_0 u_j^*=4\rho_j^2\ \text{ in }\Omega,\qquad
+ u_j^*=d_j(m,\cdot)^2\ \text{ on }\partial\Omega,
+ \qquad v_j=d_j(m,\cdot)^2-u_j^* .
+\]
+The functions \(v_j\) converge uniformly on \(\overline\Omega\).
+Indeed, harmonic extensions of the boundary data converge uniformly
+by the maximum principle. The zero-boundary Poisson solutions
+converge in \(W^{2,p}\) by \eqref{eq:densities} and hence uniformly,
+since \(p>1\) in dimension two. The limit satisfies
+\(-\D v=\mu_m\) in \(\Omega\) with zero boundary values.
+By the strong minimum principle for continuous superharmonic
+functions, \(v(p)>0\).
+
+In \eqref{eq:localize} the terms besides the radial term and the
+constant are
+\[
+ -(\tfrac12-\eta)l_x^2-\tfrac12l_y^2-\eta u_j^*(x).
+\]
+Use the upper supports for the squared distances in
+Lemma~\ref{lem:variation} with their negative coefficients and
+\(\Delta_{g_j}u_j^*=4\). Together with \eqref{eq:trace} the lower
+supports at the interior maximum give
+\[
+ 0\geq\lambda_j+t_j
+ \bigl[16(\tfrac14+\epsilon)-4(\tfrac12-\eta)-2-4\eta\bigr]
+ =\lambda_j+16\epsilon t_j.
+\]
+This contradicts \eqref{eq:scale} and proves the vanishing assertion.
+
+\medskip
+\noindent\emph{Propagation to the whole ball.}
+Fix a nonempty open \(U\Subset B(m,1/2)\) and include \(\overline U\)
+in \(\Omega\). Take a nonzero \(\xi\in C_c^\infty(U)\), \(\xi\geq0\),
+and let \(v_j=v\) solve \(-\Delta_0 v=\xi\) on \(\Omega\) with zero
+boundary values. Again \(v(p)>0\). If \(x_j\notin\supp\xi\), then
+\(\Delta_{g_j}v(x_j)=0\). Now the two squared distances both have
+coefficient \(-1/2\), so the same estimate gives
+\(0\geq\lambda_j+16\epsilon t_j\), a contradiction. Hence \(x_j\)
+lies in \(\supp\xi\) for all large \(j\).
+
+By \eqref{eq:localmax}, a limiting pair belongs to \(\mathcal C\),
+has first entry in \(\overline U\), and satisfies
+\[
+ \frac{d(x,y)^2}{4}-\frac{d(m,x)^2+d(m,y)^2}{2}
+ \geq-\eta\|v\|_\infty .
+\]
+Let \(\eta\downarrow0\), choosing \(\epsilon\) after \(\eta\) each
+time. Compactness gives equality in both inequalities defining the
+bound \(N_j\leq0\) in the limit. This is precisely the midpoint
+condition in \eqref{eq:mid}. Shrinking \(U\) to an arbitrary prescribed
+point of the ball and using compactness once more proves the assertion.
+Taking \(x=m\) forces \(y=m\).
+\end{proof}
+
+\section{Flat disks about the centers}\label{sec:disk}
+
+Define the compact set of centers
+\[
+ Z=\{m\in S:(m,m)\in\mathcal C\},\qquad U_m=B(m,1/2)\quad(m\in Z).
+\]
+Lemma~\ref{lem:midpoint} puts all midpoints of pairs in \(\mathcal C\)
+of distance less than one in \(Z\).
+
+\begin{lemma}\label{lem:disk}
+For \(m\in Z\) there is an orientation-preserving isometry
+\(\iota_m:\{|z|<1/2\}\to U_m\) for the internal length metric of \(U_m\).
+It extends to an embedding of the closed disk. Moreover
+\(r_m(\iota_m(z))=|z|\) and
+\begin{equation}\label{eq:opposites}
+ d(\iota_m(z),\iota_m(-z))=2|z|,\qquad
+ (\iota_m(z),\iota_m(-z))\in\mathcal C .
+\end{equation}
+In particular, \(\alpha(U_m)=\pi/4\) and \(\kappa(U_m)=0\).
+\end{lemma}
+
+\begin{proof}
+Put \(r=r_m\). By Lemma~\ref{lem:midpoint} and \eqref{eq:mu},
+\(P_m=0\) on \(U_m\setminus\{m\}\). There \(\log r\) is harmonic
+by \eqref{eq:distance}, and \(\D r^2=4\,\dd\alpha\). In particular
+\(r\) is smooth off \(m\) in the ball and
+\[
+ \rho^2=\tfrac14\Delta_0 r^2=|\nabla_0 r|^2
+ \qquad\text{almost everywhere}.
+\]
+The right side is smooth and bounded below by \(c^2\) by continuity
+and \eqref{eq:lower}. Lemma~\ref{lem:local} identifies the metric
+there.
+
+In a conformal chart centered at \(m\),
+\[
+ \log r=\beta\log|z|+H(z),\qquad
+ \beta=1-\frac{P_m(\{m\})}{2\pi},
+\]
+with \(H\) harmonic by \eqref{eq:distance}. By \eqref{eq:moments}
+and \(r\leq1\), at least \(\pi\) of the mass of \(P_m\) lies off
+\(m\), so \(1/2\leq\beta\leq1\). Absorbing \(H\) into a new coordinate
+\(\zeta=z\exp((H+i\widetilde H)/\beta)\) using a local harmonic
+conjugate \(\widetilde H\), we obtain \(r=|\zeta|^\beta\).
+The gradient identity gives the metric
+\[
+ \beta^2|\zeta|^{2\beta-2}|d\zeta|^2
+ =\dd r^2+\beta^2 r^2\,\dd\theta^2,\qquad \theta=\arg\zeta .
+\]
+If \(\beta<1\), any two points on a sufficiently small circle
+\(r=t\) span a shorter angular sector of developed angle at most
+\(\pi\beta<\pi\). A straight chord in that sector avoids the vertex
+and has length at most \(2t\sin(\pi\beta/2)<2t\). The entire small
+closed ball lies in the chart, since \(d\) induces the topology.
+This contradicts \eqref{eq:mid}, which supplies two points of that
+circle at distance \(2t\). Thus \(\beta=1\), and
+Lemma~\ref{lem:local} gives a smooth Euclidean metric at \(m\) as well.
+
+On the punctured ball \(|\nabla_g r|=1\) and
+\(\Delta_g r=1/r\). Differentiating the first equation and taking the
+trace in dimension two gives
+\[
+ \nabla_g^2r=\frac1r\bigl(g-\dd r\otimes\dd r\bigr).
+\]
+Starting at a small Euclidean circle about \(m\), follow the flow of
+\(\nabla_g r\). The radius increases at unit speed, and compactness
+of the annuli \(0<a\leq r\leq b<1/2\) allows continuation between
+any two positive radii below \(1/2\). Backward flow reaches the small
+circle from every larger radius. In these coordinates the Hessian
+identity gives \(\partial_r g_{\theta\theta}=2g_{\theta\theta}/r\).
+The initial Euclidean metric therefore extends as
+\(\dd r^2+r^2\dd\theta^2\) throughout \(U_m\).
+
+For \(x=\iota_m(z)\), the minimizing path through \(m\) supplied by
+\eqref{eq:mid} lies in \(U_m\), so it is a straight diameter segment
+and its other endpoint is \(\iota_m(-z)\). This proves
+\eqref{eq:opposites}. Straight segments give
+\(d(\iota_m(z),\iota_m(w))\leq|z-w|\), hence a continuous extension
+to the closed disk. If distinct boundary points \(z,w\) had the same
+image, continuity would give
+\[
+ 1=d(\iota_m(w),\iota_m(-z))\leq|w+z|<1.
+\]
+The radius separates the boundary from the interior. Thus the extension
+is an embedding, and the measure statements follow from
+Lemma~\ref{lem:local} and the Euclidean metric.
+\end{proof}
+
+\section{Finiteness of the set of centers}\label{sec:finite}
+
+\begin{lemma}\label{lem:finite}
+The set \(Z\) is finite.
+\end{lemma}
+
+\begin{proof}
+If \(Z\) were infinite, compactness would give distinct centers
+\(m_n\in Z\setminus\{m\}\) converging to \(m\in Z\).
+Use the oriented flat coordinate \(z\) on \(U_m\) from
+Lemma~\ref{lem:disk}, with \(z(m)=0\), and write \(a_n=z(m_n)\)
+after discarding finitely many terms.
+We first show that the accumulation of centers forces a particular
+holomorphic parametrization of the entire disk.
+
+\medskip
+\noindent\emph{The local holomorphic identity.}
+A stereographic coordinate on \(S\) restricts near \(m\) to a
+univalent holomorphic function \(f(z)\). In a small disk about \(0\),
+\[
+ G(z,w)=\log|f(z)-f(w)|-|z|^2-|w|^2
+             +\operatorname{Re}\bigl(k(z)+k(w)\bigr)
+\]
+for a holomorphic function \(k\). Indeed, the stereographic formula for
+the chordal distance leaves a sum of two identical one-variable terms
+after subtraction of the logarithm. Each has Euclidean Laplacian
+\(-2\pi/A=-4\) by \eqref{eq:greenlimit}, so adding the squared modulus
+makes it harmonic. The symmetric function
+\[
+ H(z,w)=\log\frac{f(z)-f(w)}{z-w}+k(z)+k(w)
+\]
+is holomorphic on the bidisk, since the quotient extends across the
+diagonal with value \(f'(z)\), is nowhere zero, and admits a holomorphic
+logarithm there. Symmetry of the logarithm follows by continuity from
+the diagonal.
+
+The straight segment gives \(d(z,w)\leq |z-w|\). Since
+\(r^2/2-\log r\) decreases on \((0,1)\), \eqref{eq:limitF} implies
+\begin{equation}\label{eq:holomorphic-bound}
+ -\tfrac12|z+w|^2+\operatorname{Re}H(z,w)\leq \sigma ,
+\end{equation}
+including the diagonal by continuity. For all large \(n\) and all \(z\)
+in a fixed smaller disk, \eqref{eq:holomorphic-bound} is an equality
+at \(w=2a_n-z\).
+Indeed, the segment from \(z\) to \(2a_n-z\) lies in the original
+coordinate disk and in \(U_{m_n}\), since each of its points is at
+distance at most \(|z-a_n|<1/2\) from \(m_n\). In the flat coordinates
+of \(U_{m_n}\) it is again a straight segment with midpoint \(m_n\).
+Thus \eqref{eq:opposites} gives both the distance equality and the
+maximality of the pair, with the diagonal case following by continuity.
+
+Writing \(s_n=2a_n\), we differentiate at these maxima to obtain
+\begin{equation}\label{eq:holomorphic-critical}
+ H_z(z,s_n-z)=\overline{s_n}.
+\end{equation}
+For each small \(z\), the holomorphic function
+\(s\mapsto H_z(z,s-z)-H_z(0,s)\) therefore vanishes identically near
+zero, by the identity theorem on a disk independent of \(z\).
+Thus \(H_z\) depends only on \(s=z+w\). Symmetry gives \(H_w=H_z\),
+and hence \(H(z,w)=Q(z+w)\) locally for a holomorphic function \(Q\).
+
+\medskip
+\noindent\emph{Determination of the coordinate.}
+Put \(\Psi=Q''\) and \(t=z-w\). Taking mixed derivatives gives
+\begin{equation}\label{eq:kernel-identity}
+ B(z,w):=\frac{f'(z)f'(w)}{(f(z)-f(w))^2}
+       =t^{-2}+\Psi(s).
+\end{equation}
+The definition of \(B\) gives \((\log B)_{zw}=-2B\) off the diagonal,
+or \(BB_{zw}-B_zB_w=-2B^3\). Substitution of
+\eqref{eq:kernel-identity} yields
+\[
+ t^{-2}(\Psi''+6\Psi^2)+\Psi\Psi''-(\Psi')^2+2\Psi^3=0.
+\]
+Since \(s,t\) vary independently, \(\Psi''=-6\Psi^2\) and
+\((\Psi')^2=-4\Psi^3\). By \eqref{eq:holomorphic-critical},
+\(Q'(s_n)=\overline{s_n}\), so \(Q'(0)=0\) and
+\[
+ |\Psi(0)|=\lim_{n\to\infty}
+ \left|\frac{Q'(s_n)-Q'(0)}{s_n}\right|=1.
+\]
+Hence a local branch \(b=(-\Psi)^{-1/2}\)
+exists at zero and satisfies \((b')^2=1\). It follows that
+\(\Psi(s)=-1/(s-c)^2\) for some \(c\) with \(|c|=1\).
+
+The polynomial \(g(z)=(z-c/2)^2\) gives exactly the same kernel
+\eqref{eq:kernel-identity} as \(f\). Fixing \(w\) and integrating
+in \(z\) gives
+\[
+ \frac{f'(w)}{f(z)-f(w)}
+ =\frac{g'(w)}{g(z)-g(w)}+\text{constant}.
+\]
+Thus \(f\) is a M\"obius transform of \(g\). This identity extends
+meromorphically throughout \(U_m\), since the original stereographic
+coordinate is defined on all of \(S\) with values in the Riemann sphere.
+Taking \(\zeta=\bar c(c/2-z)\) and changing the spherical coordinate by
+a M\"obius transformation gives a global coordinate \(\xi\) with
+\begin{equation}\label{eq:square-coordinate}
+ \xi=\zeta^2\quad\text{on }U_m,\qquad
+ U_m=\{|\zeta-1/2|<1/2\}.
+\end{equation}
+By the boundary extension in Lemma~\ref{lem:disk}, the point \(v\)
+corresponding to \(\zeta=0\) satisfies \(\xi(v)=0\).
+
+\medskip
+\noindent\emph{The distance from the boundary point.}
+Let \(\beta=1-P_v(\{v\})/(2\pi)\). By \eqref{eq:moments} and
+\(r_v\leq1\), we have \(P_v(S\setminus\{v\})\geq\pi\), so
+\(\beta\geq1/2\). In the coordinate \(\xi\), \eqref{eq:distance}
+gives
+\begin{equation}\label{eq:circle-mean}
+ \lim_{t\downarrow0}\frac{1}{2\pi\log t}
+ \int_{-\pi}^{\pi}\log r_v(te^{i\theta})\,\dd\theta=\beta .
+\end{equation}
+Indeed, on a coordinate disk of radius \(R<1\), the function
+\(\log r_v\) differs from
+\[
+ \log|\xi|-\frac{1}{2\pi}
+    \int_{|u|<R}\log|\xi-u|\,\dd P_v(u)
+\]
+by a harmonic function in the distributional sense. The circular mean
+of the kernel is \(\log\max\{t,|u|\}\). The resulting mean formula
+holds first for almost every \(t\) and then by continuity for all
+\(0<t<R\). Dividing by \(\log t\) and applying dominated convergence
+proves \eqref{eq:circle-mean}.
+
+For \(0<\delta<\pi\) and \(|\theta|\leq\pi-\delta\), the point
+\(\zeta=\sqrt t\,e^{i\theta/2}\) belongs to the disk in
+\eqref{eq:square-coordinate} for all sufficiently small \(t\).
+The triangle inequality gives
+\[
+ r_v(te^{i\theta})\geq \tfrac12-|\zeta-\tfrac12|
+ =\frac{\sqrt t\cos(\theta/2)-t}{1/2+|\zeta-1/2|}
+ \geq c_\delta\sqrt t.
+\]
+On the remaining arc, \eqref{eq:lower} gives \(r_v(te^{i\theta})\geq c' t\)
+because \(\xi\) is a regular coordinate at \(v\).
+Since \(\log t<0\), \eqref{eq:circle-mean} implies
+\(\beta\leq1/2+\delta/(2\pi)\). Letting \(\delta\downarrow0\) yields
+\(P_v(\{v\})=\pi\). The remaining mass of \(P_v\) is \(\pi\) and
+its second moment is \(\pi\), so it is carried by \(\{r_v=1\}\).
+
+It follows from \eqref{eq:distance} that \(\log r_v\) is harmonic on
+\(B(v,1)\setminus\{v\}\). This set contains \(U_m\), since
+\(d(v,m)=1/2\). On the simply connected flat disk \(U_m\) write
+\(r_v=|q|\) with \(q\) holomorphic. In the coordinate \(\zeta\),
+\eqref{eq:distance} gives \(4=\Delta |q|^2=4|q'|^2\), so \(q\) is
+affine. Since \(r_v\) tends to zero at \(\zeta=0\), we obtain
+\[
+ \log r_v=\log|\zeta|=\tfrac12\log|\xi|\qquad\text{on }U_m .
+\]
+The ball \(B(v,1)\) is connected by minimizing paths from \(v\), and
+deleting finitely many points from a connected open surface preserves
+connectedness. Hence unique continuation extends the last equality
+to \(B(v,1)\setminus\{v,\xi^{-1}(\infty)\}\).
+
+Finally, \(B(v,1)\) is dense. Indeed, on any nonempty open set
+where \(r_v=1\), the first identity in \eqref{eq:distance} would
+give \(P_v=0\) and the second would then give \(\alpha=0\),
+contradicting the full support of \(\alpha\).
+Approaching the pole of \(\xi\) within this ball now contradicts
+\(r_v\leq1\). Thus \(Z\) has no accumulation point and is finite by
+compactness.
+\end{proof}
+
+\section{A measure on maximizing pairs}\label{sec:measure}
+
+Write \(Z=\{m_1,\ldots,m_N\}\), using Lemma~\ref{lem:finite}, and set
+\(U_i=U_{m_i}\). Let \(\tau_i\) be the half-turn about \(m_i\) in the
+Euclidean coordinates of Lemma~\ref{lem:disk}. We first describe the
+part of \(\mathcal C\) where \(0<d(x,y)<1\).
+
+\subsection{The local form of the maximizing pairs}
+Let \((x,y)\) be such a pair and write \(r=d(x,y)\). By
+Lemma~\ref{lem:midpoint}, every minimizing geodesic from \(x\) to \(y\)
+has midpoint in \(Z\). If its midpoint is \(m_i\), the whole geodesic
+lies in \(U_i\), since its points have distance at most \(r/2\) from
+\(m_i\). It is a straight segment in the disk coordinates, so
+\(y=\tau_i(x)\).
+
+In fact the geodesic is unique. In coordinates \(z,w\) on \(U_i\),
+the smooth function
+\[
+  \tfrac12|z-w|^2-\log|z-w|+G(z,w)
+\]
+is bounded above off the diagonal by \(F\), since
+\(d(z,w)\leq |z-w|<1\) and the radial profile is decreasing.
+It attains \(\sigma\) at \((x,y)\) by \eqref{eq:limitF}. Differentiating
+in the first variable gives
+\[
+  \nabla_x G(x,y)=(r-r^{-1})e,
+\]
+where \(e\) is the initial unit tangent of the chosen geodesic.
+Since \(r<1\), this determines \(e\). All the minimizers lie in the
+smooth flat open set \(\bigcup_i U_i\), where the geodesic equation
+has unique solutions for given initial data. Thus \eqref{eq:opposites}
+also gives the disjoint union
+\begin{equation}\label{eq:graphs}
+  \mathcal C\cap\{0<d<1\}=\bigsqcup_{i=1}^N\Gamma_i,
   \qquad
-  \bigl|\delta_C*\eta_\varepsilon-\delta_C\bigr|\leq\varepsilon.
-\]
-On \(C\) we have \(u_\varepsilon\leq\varepsilon(1+R^2)\), so
-\(C\subset\operatorname{int} C_\varepsilon\).
-The function \(u_\varepsilon\) is coercive and strictly convex, so its only
-critical point is its global minimizer. The chosen level lies strictly
-above the minimum and is therefore compact and regular. On this level
-the outward unit normal
-\(\nu=\nabla u_\varepsilon/|\nabla u_\varepsilon|\) satisfies
-\[
-  \langle D_X\nu,X\rangle
-  =\frac{\nabla^2u_\varepsilon(X,X)}{|\nabla u_\varepsilon|}>0
-\]
-for every nonzero tangent vector \(X\). Thus the boundary has positive
-Gaussian curvature. It is homeomorphic to \(S^2\) by radial projection
-from the origin.
+  \Gamma_i=\{(x,\tau_i(x)):x\in U_i\setminus\{m_i\}\}.
+\end{equation}
 
-For \(x\in C_\varepsilon\) we have
-\(\delta_C(x)\leq\varepsilon(3+R^2)\). Since \(\rho\B\subset C\)
-and \(C\) is convex, it follows that
+Let \(\mathcal O_i\) consist of all pairs with \(0<d(x,y)<1\) for
+which every minimizer lies in \(U_i\). This set is open. Indeed, if
+minimizers for a converging sequence of pairs meet the closed complement
+of \(U_i\), a uniformly convergent subsequence of their constant-speed
+parametrizations gives a minimizer for the limit pair meeting that
+complement. On \(\mathcal O_i\) the distance is the Euclidean chord
+length. Put \(\mathcal O=\bigcup_i\mathcal O_i\). In the common flat
+coordinates of the two endpoints define
 \[
-  C\subset C_\varepsilon
-  \subset C+\varepsilon(3+R^2)\B
-  \subset (1+c\varepsilon)C,\qquad c=\frac{3+R^2}{\rho}.
+  \mathcal L\phi
+  =\sum_{\ell=1}^2(\partial_{x_\ell}-\partial_{y_\ell})^2\phi.
 \]
-Here we used \(C+c\varepsilon C=(1+c\varepsilon)C\).
-Apply Lemma~\ref{lem:projection} to the inner and outer inclusions
-and Proposition~\ref{prop:smooth} to the intermediate surface. As
-intrinsic distances scale linearly under dilations, we obtain
+On an overlap the connecting segment lies in a single component of
+the intersection of the disks. The change of coordinates on that
+component is a Euclidean isometry, so the operators agree.
+Using \eqref{eq:greenlimit}, the cancellation of the mixed derivatives
+of \(G\), and \(A=\pi/2\), we obtain
+\begin{equation}\label{eq:flatoperator}
+  \mathcal L F=8-\frac{4\pi}{A}=0,\qquad
+  \mathcal L(\psi(s))=16\bigl(\psi'(s)+s\psi''(s)\bigr),
+  \qquad s=d(x,y)^2.
+\end{equation}
+
+\subsection{A probability measure and its marginals}
+We next perturb in three ways. A potential in the first coordinate
+controls its marginal, a function of squared distance controls the
+distribution of that distance, and a local test on \(\mathcal O\)
+will give harmonicity along the graphs.
+
+\begin{lemma}\label{lem:balance}
+There is a probability measure \(\nu\) on \(\mathcal C\) whose first
+marginal is \(\alpha/A\) and whose pushforward by \(s=d^2\) is Lebesgue
+measure on \([0,1]\). Moreover,
+\begin{equation}\label{eq:balance}
+  \int_{\mathcal C}\mathcal L\phi\,\dd\nu=0
+  \qquad\text{for all }\phi\in C_c^\infty(\mathcal O),
+\end{equation}
+where \(\phi\) and \(\mathcal L\phi\) are extended by zero.
+\end{lemma}
+
+\begin{proof}
+For \(k\in C^\infty(S)\) set
 \[
-  A(\partial C)\leq A(\partial C_\varepsilon)
-  \leq\frac{\pi}{2}D(\partial C_\varepsilon)^2
-  \leq\frac{\pi}{2}(1+c\varepsilon)^2D(\partial C)^2.
+  \bar k_j=A_j^{-1}\int_S k\,\dd\alpha_j,\qquad
+  \bar k=A^{-1}\int_S k\,\dd\alpha.
 \]
-Sending \(\varepsilon\) to zero proves \eqref{eq:main}.
+Solve \(\Delta_{g_j}w_j=k-\bar k_j\) with zero round mean.
+By \eqref{eq:densities} the right sides of
+\(\Delta_0w_j=\rho_j^2(k-\bar k_j)\) converge in \(L^p\) for some
+\(p>1\). Elliptic estimates and Sobolev embedding give uniform
+convergence of \(w_j\) to a function \(w\), smooth on the flat disks
+and satisfying \(\Delta_g w=k-\bar k\) there.
+
+Take a real polynomial \(\psi\) with \(\psi'(1)=0\) and
+\(\phi\in C_c^\infty(\mathcal O)\). We claim that the continuous function
+\[
+  Q(x,y)=k(x)-\bar k+16\bigl(\psi'(s)+s\psi''(s)\bigr)
+                +\mathcal L\phi(x,y)
+\]
+has \(\min_{\mathcal C}Q\leq0\). For small fixed \(t>0\) maximize
+\begin{equation}\label{eq:perturbed}
+  F_j(x,y)+t\bigl(w_j(x)+\psi(s_j)+\phi(x,y)\bigr),
+  \qquad s_j=d_j(x,y)^2.
+\end{equation}
+The perturbations in parentheses are uniformly bounded, so a maximizing
+pair \(z_{j,t}\) exists off the diagonal. The derivative of the total
+radial profile with respect to \(s_j\) is
+\(\tfrac12(1-a_j/s_j)+t\psi'(s_j)\). For all sufficiently small \(t\)
+it is negative on \((0,1]\) for every \(j\), since
+\(a_j>1\) and \(|\psi'(s_j)|\leq\|\psi''\|_{L^\infty[0,1]}(1-s_j)\).
+For each \(j\) the strict sign persists on a neighborhood of \(1\),
+as required for the energy comparison at a diameter pair.
+
+Pass to a subsequence with \(z_{j,t}\to z_t\).
+If the maximizing pairs lie outside \(\supp\phi\) along a subsequence,
+apply \eqref{eq:radial} to the full radial profile, with \(v=s_j/2\).
+The maximum inequality at those pairs gives
+\[
+  0\geq 8-\frac{4\pi b_j}{A_j}
+    +t\bigl[k(x)-\bar k_j+16\bigl(\psi'(s_j)+s_j\psi''(s_j)\bigr)\bigr].
+\]
+The first two terms sum to \(o(1)\). Since \(\mathcal L\phi\) vanishes
+at these pairs, continuity yields \(Q(z_t)\leq0\).
+
+Otherwise \(z_t\in\supp\phi\subset\mathcal O\). Near \(z_t\) the
+functions in \eqref{eq:perturbed} converge locally uniformly to the
+smooth function \(F+t(w(x)+\psi(s)+\phi)\). It has a local maximum at
+\(z_t\), so applying \(\mathcal L\) and using \eqref{eq:flatoperator}
+gives \(0\geq tQ(z_t)\).
+
+For a constant \(C\) independent of \(j,t\), comparison with a maximizer
+of \(F_j\) gives \(0\leq\sigma_j-F_j(z_{j,t})\leq Ct\).
+Take \(t_n\downarrow0\) with \(z_{t_n}\to z_*\) and choose strictly
+increasing \(j_n\) so that \(z_{j_n,t_n}\) is within \(1/n\) of
+\(z_{t_n}\) in the round product metric. By \eqref{eq:near},
+\(z_*\in\mathcal C\), and \(Q(z_*)\leq0\).
+
+The restrictions of all such \(Q\) form a real linear subspace of
+\(C(\mathcal C)\) disjoint from the open cone of strictly positive
+functions. Hahn--Banach separation gives a nonzero positive linear
+functional annihilating this subspace. Normalizing its value on \(1\)
+and using the Riesz representation theorem gives a probability measure
+\(\nu\). Varying \(k\) and \(\phi\) separately gives the first marginal
+and \eqref{eq:balance}. Varying \(\psi\) gives
+\(\int_{\mathcal C}(s\psi'(s))'\,\dd\nu=0\).
+For any polynomial \(f\) with \(\int_0^1 f(u)\,\dd u=0\), choose
+\[
+  \psi'(s)=\int_0^1 f(su)\,\dd u.
+\]
+Then \(\psi'(1)=0\) and \((s\psi'(s))'=f(s)\).
+Density of polynomials in \(C([0,1])\) proves the assertion about
+the pushforward of \(\nu\).
 \end{proof}
 
-\section{Planar doubles and sharpness}\label{sec:sharp}
+\section{The two complementary disks}\label{sec:cover}
+
+By Lemma~\ref{lem:balance} the sets \(d=0\) and \(d=1\) are
+\(\nu\)-null. Let \(\nu_i\) be the first marginal of
+\(\nu|_{\Gamma_i}\). By \eqref{eq:graphs},
+\begin{equation}\label{eq:decomp}
+  \sum_i\nu_i=\frac{\alpha}{A}.
+\end{equation}
+We show that each \(\nu_i\) has a harmonic density on its disk.
+
+For \(\beta\in C_c^\infty(U_i\setminus\{m_i\})\), the part of
+\(\Gamma_i\) above \(\supp\beta\) is compact in \(\mathcal O_i\) and
+disjoint from all \(\overline{\Gamma_k}\) with \(k\ne i\). Indeed,
+the only points added in closing any graph have \(d=0\) or \(d=1\)
+by \eqref{eq:opposites} and the closed disk extension. Multiply
+\(\beta(x)\), extended by zero, by a smooth cutoff equal to one near
+that compact part and supported in
+\(\mathcal O_i\setminus\bigcup_{k\ne i}\overline{\Gamma_k}\). The
+resulting \(\phi\) restricts to \(\beta\) on \(\Gamma_i\). In centered
+flat coordinates \(\tau_i(x)=-x\), so
+\[
+  \mathcal L\phi(x,-x)=\Delta_x\bigl(\phi(x,-x)\bigr)=\Delta\beta(x).
+\]
+Thus \eqref{eq:balance} implies \(\int\Delta\beta\,\dd\nu_i=0\).
+Weyl's lemma gives \(\dd\nu_i=h_i\,\dd\alpha\) on the punctured disk,
+where \(h_i\) is harmonic. By \eqref{eq:decomp},
+\(0\leq h_i\leq 1/A\), so the singularity at the center is removable.
+There is no atom there. Retain only the indices for which
+\(h_i\not\equiv0\). The strong minimum principle gives \(h_i>0\) on
+each retained disk, and
+\begin{equation}\label{eq:hcover}
+  \sum_{i:\,x\in U_i}h_i(x)=\frac1A
+  \qquad\text{for \(\alpha\)-almost every }x\in S.
+\end{equation}
+
+We claim that \(\partial U_i\cap U_j=\varnothing\) for distinct
+retained indices. Suppose a boundary point of \(U_i\) lies in \(U_j\).
+In a flat chart there, the boundary is locally a circular arc of radius
+\(1/2\), with \(U_i\) on the side toward the center of the circle.
+Indeed, by continuity of the closed disk embedding, a sufficiently
+small circular cap at the preimage of the point maps into the chart.
+On the connected interior of the cap the coordinate map is a Euclidean
+rigid motion, which extends to the arc by continuity. The embedding
+excludes any other part of the boundary after the chart is shrunk.
+
+The same description holds for every retained boundary through this
+point. Two of these arcs cannot coincide on a subarc. Their inward
+unit normals would agree, and the two radial geodesics of length \(1/2\)
+along the common normal would have the same initial data. Both lie in
+the smooth union of the disks, so their centers would coincide. Since
+there are only finitely many disks, we can therefore choose a point
+on the arc of \(\partial U_i\) in \(U_j\) avoiding every other retained
+boundary. In a small connected flat neighborhood \(V\) of this point
+each other retained disk either contains \(V\) or misses it.
+
+The sum of the densities of the other disks containing \(V\) is
+harmonic on \(V\). By \eqref{eq:hcover} and continuity it equals \(1/A\)
+on the nonempty open set \(V\setminus\overline U_i\). Unique continuation
+gives the same equality throughout \(V\), forcing \(h_i=0\) on
+\(V\cap U_i\), a contradiction.
+
+It follows by connectedness that any two retained disks that intersect
+must contain each other. Equal disks have the same center, since a
+Euclidean isometry between the two open coordinate disks preserves the
+center. Hence the retained disks are pairwise disjoint. They cover
+\(S\) up to an \(\alpha\)-null set by \eqref{eq:hcover}. Each has area
+\(\pi/4\), while \(\alpha(S)=\pi/2\), so exactly two remain. Denote
+them by \(U_+,U_-\), with centers \(m_+,m_-\). Every nonempty open set
+has positive \(\alpha\)-measure, so the two closures cover \(S\).
+Each boundary point of an embedded closed disk is approached from its
+exterior by the Jordan curve theorem. It therefore belongs to the
+closure of the other disk and cannot lie in its interior. We conclude
+that
+\begin{equation}\label{eq:seam}
+  S=\overline U_+\cup\overline U_-,
+  \qquad U_+\cap U_-=\varnothing,\qquad
+  \partial U_+=\partial U_-=\Sigma.
+\end{equation}
+
+\section{The boundary identification and strictness}\label{sec:strict}
+
+\subsection{Matching the two boundary arclengths}
+The two closed disk embeddings in \eqref{eq:seam} give a homeomorphism
+between their boundary circles. To compare chords on the two sides,
+we first show that this homeomorphism preserves arclength.
+
+The centers are at distance one. Otherwise a midpoint between them
+would belong to both open disks. Every \(x\in\Sigma\) has distance
+\(1/2\) from each center. From \(m_+\) follow any radius to the seam
+and then the corresponding radius to \(m_-\). The path has length one
+and hence minimizes. Such paths cover both disks, so
+\begin{equation}\label{eq:radialsum}
+ d(m_+,x)+d(m_-,x)=1\qquad(x\in S).
+\end{equation}
+
+Let \(\ell_\pm\) be the pushforwards to \(\Sigma\) of Euclidean
+arclength on the two boundary circles. Write \(s=d(m_+,\cdot)\).
+By \eqref{eq:radialsum}, in the two disk coordinates \(s^2\) is given,
+respectively, by the radial functions
+\[
+ f_+(r)=r^2,\qquad f_-(r)=(1-r)^2,\qquad 0\leq r\leq1/2 .
+\]
+We claim that
+\begin{equation}\label{eq:flux}
+ (\D s^2)|_\Sigma=\ell_- -\ell_+ .
+\end{equation}
+Indeed \(s^2\in W^{1,2}(S)\) by Lemma~\ref{lem:local}, and
+\(\omega(\Sigma)=0\) since \(\alpha(\Sigma)=0\) and \(\rho\geq c>0\).
+For \(\varphi\in C^\infty(S)\) write
+\(\varphi_\pm=\varphi\circ\iota_{m_\pm}\). Conformal invariance of
+the Dirichlet integral gives
+\[
+ \langle\D s^2,\varphi\rangle
+ =-\int_S\langle\nabla_0 s^2,\nabla_0\varphi\rangle\,\dd\omega
+ =-\sum_{\pm}\int_{|z|<1/2}
+             \nabla f_\pm\cdot\nabla\varphi_\pm\,\dd x\,\dd y ,
+ \qquad z=x+iy .
+\]
+Integrate by parts first on \(\delta<|z|<R<1/2\).
+The inner flux tends to zero as \(\delta\downarrow0\), since both
+radial derivatives are bounded. The interior Laplacians \(4\) and
+\(4-2/r\) are integrable. As \(R\uparrow1/2\), the functions
+\(\varphi_\pm\) converge uniformly along radii to their continuous
+boundary values, and \(f_+'(R)\to1\), \(f_-'(R)\to-1\).
+Thus the two outer boundary terms are
+\(-\int\varphi\,\dd\ell_+\) and \(+\int\varphi\,\dd\ell_-\).
+The interior terms charge only the open disks. This proves
+\eqref{eq:flux} without any regularity assumption on the seam in the
+round coordinates.
+
+By \eqref{eq:distance}, \(\D s^2\leq4\,\dd\alpha\), so
+\(\ell_-\leq\ell_+\). Both measures have total mass \(\pi\), hence they
+are equal. In particular the boundary homeomorphism preserves the
+length of each arc and therefore also the Euclidean length of every
+chord.
+
+\subsection{Extreme points of the convex body}
+We return to the embeddings \(X_j\) and \(X\) of Section~\ref{sec:limit}.
+Neither \(X(U_+)\) nor \(X(U_-)\) contains an extreme point of \(C\).
+To see this, suppose \(p=X(x_0)\) is extreme with \(x_0\in U_+\),
+and choose an open neighborhood \(V\) of \(x_0\) with
+\(\overline V\subset U_+\). Then
+\[
+ p\notin\conv X(S\setminus V),
+\]
+since an extreme point cannot be a convex combination of other points
+of \(C\). The convex hull on the right is compact. Strict separation
+and continuity give an open spherical cap \(W\) and a number
+\(\delta>0\) such that
+\[
+ \langle p,n\rangle\geq
+ \max_{x\in S\setminus V}\langle X(x),n\rangle+\delta
+ \qquad(n\in W).
+\]
+Uniform convergence of \(X_j\) implies that, for all large \(j\), every
+support point of \(C_j\) with outer normal in \(W\) lies in \(X_j(V)\).
+The Gauss map of \(M_j\) is a diffeomorphism with area Jacobian \(K_j\).
+Consequently \(\kappa_j(\overline V)\geq\omega(W)>0\), and weak
+convergence on the closed set gives
+\[
+ \kappa(\overline V)\geq\limsup_j\kappa_j(\overline V)\geq\omega(W)>0.
+\]
+This contradicts Lemma~\ref{lem:disk}. The other disk is handled in
+the same way.
+
+\subsection{A straight chord}
+We show that a nontrivial Euclidean segment \([a,b]\) exists with
+\begin{equation}\label{eq:chord}
+ a,b\in X(\Sigma),\qquad (a,b)\subset X(U_+).
+\end{equation}
+Take \(p\in X(U_+)\) and a supporting plane \(H\) through \(p\).
+The exposed face \(B=C\cap H\) has positive dimension since \(p\)
+is not extreme. All extreme points of \(B\) are extreme in \(C\).
+If \(B\) is a segment, both endpoints lie outside \(X(U_+)\).
+
+Suppose \(B\) is two-dimensional. If its relative boundary meets
+\(X(U_+)\), take a point of intersection. It is not extreme in \(B\),
+so a supporting line of \(B\) there cuts out a segment containing
+the point in its relative interior. The endpoints are extreme in
+\(B\) and hence outside \(X(U_+)\). If the relative boundary misses
+\(X(U_+)\), any chord of \(B\) through \(p\) has both endpoints
+outside \(X(U_+)\). In all cases, take the closure of a component
+of the part of the resulting segment in \(X(U_+)\). Its endpoints
+are on the boundary of this open disk, proving \eqref{eq:chord}.
+
+Every subsegment of \([a,b]\) minimizes intrinsic distance because
+Euclidean distance is a lower bound for length. In the flat coordinates
+of \(U_+\) its interior is locally straight, hence it gives a single
+chord of length \(|a-b|\), with endpoints determined by the closed
+disk embedding. The corresponding chord in \(U_-\) has the same length
+by the arclength identification. Under \(X\circ\iota_{m_-}\) this
+second chord becomes a space curve from \(a\) to \(b\) of length at
+most \(|a-b|\), since the closed disk map is \(1\)-Lipschitz for
+intrinsic distance. Equality in the Euclidean length bound forces the
+image to be exactly \([a,b]\). Its interior would lie in both
+\(X(U_+)\) and \(X(U_-)\), contrary to \eqref{eq:seam}.
+
+This contradiction rules out \eqref{eq:equality} for every convex
+body with nonempty interior in \(\R^3\). We have proved
+\[
+ A(\partial C)<\frac{\pi}{2}D(\partial C)^2.
+\]
+
+\section{Planar doubles and optimality}\label{sec:sharp}
 
 \begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
-Let \(M\) be the double of a planar convex body \(\Omega\)
-of Euclidean diameter \(d_0\). We claim that \(D=d_0\). The projection
-onto \(\Omega\) is a \(1\)-Lipschitz surjection, so \(D\geq d_0\).
-Points in the same copy can be joined by a segment of length at most
-\(d_0\). For points in different copies, take a line through their
-projections \(x,y\), choosing any such line if \(x=y\). Its intersection
-with \(\Omega\) is a segment \([u,v]\). The two paths that change
-copies at \(u\) and \(v\), respectively, have lengths whose sum is
+Let \(M\) be the double of a planar convex body \(\Omega\). Its area
+is \(2|\Omega|\). The projection onto \(\Omega\) is a \(1\)-Lipschitz
+surjection, so \(D\geq\diam\Omega\). Points in one copy can be joined
+by a straight segment. For points in different copies, take a line
+through their projections \(x,y\), choosing any such line if \(x=y\).
+Its intersection with \(\Omega\) is a segment \([u,v]\). The paths
+changing copies at \(u\) and \(v\) have lengths whose sum is
 \[
-  (|x-u|+|y-u|)+(|x-v|+|y-v|)=2|u-v|.
+ (|x-u|+|y-u|)+(|x-v|+|y-v|)=2|u-v|.
 \]
-Thus the shorter path has length at most \(d_0\), proving the claim.
+The shorter has length at most \(\diam\Omega\), hence
+\(D=\diam\Omega\).
 
-The planar isodiametric inequality follows here from Brunn--Minkowski.
-Indeed, the difference set \(\Omega-\Omega\) lies in the disk of
-radius \(d_0\) about the origin, so
+The Brunn--Minkowski inequality and the inclusion
+\(\Omega-\Omega\subseteq\overline B(0,D)\) give
 \[
-  4|\Omega|\leq|\Omega-\Omega|\leq\pi d_0^2.
+ 4|\Omega|\leq|\Omega-\Omega|\leq\pi D^2.
 \]
-Consequently \(A=2|\Omega|\leq(\pi/2)D^2\). For a disk of radius
-\(R\) we have \(A=2\pi R^2\) and \(D=2R\), giving equality.
+This proves \eqref{eq:main}. If equality holds, the equality criterion
+in Brunn--Minkowski \cite[Theorem~7.1.1]{Schneider} implies that
+\(\Omega\) and \(-\Omega\) are homothetic. Their equal areas make them
+translates, so after translation \(\Omega=-\Omega\). Thus
+\(2\Omega=\Omega-\Omega=\overline B(0,D)\), where the last equality
+uses the fact that a proper compact convex subset of the disk has
+smaller area. Conversely the double of a disk of radius \(R\) has
+area \(2\pi R^2\) and diameter \(2R\).
 
-Finally, consider the smooth strictly convex ellipsoids
+Finally consider the smooth strictly convex ellipsoids
 \[
-  M_t=\{(x,y,z)\in\R^3:x^2+y^2+z^2/t^2=1\},
-  \qquad 0<t\leq1.
+ M_t=\{(x,y,z)\in\R^3:x^2+y^2+z^2/t^2=1\},\qquad 0<t\leq1 .
 \]
-The two closed halves cut out by \(z=0\) each project orthogonally onto
-the unit disk and meet in a circle of zero area. Hence \(A(M_t)\geq2\pi\).
-Any two distinct points of \(M_t\) lie in a common vertical plane.
-If its distance from the vertical axis is \(h\), then \(h<1\) and the
-section is an ellipse with semiaxes \(s=\sqrt{1-h^2}\) and \(ts\).
-Its perimeter satisfies
+The two closed halves cut out by \(z=0\) each project orthogonally
+onto the unit disk, so \(A(M_t)\geq2\pi\). Any two distinct points of
+\(M_t\) lie in a common vertical plane. At distance \(h<1\) from the
+vertical axis its section has semiaxes \(s=\sqrt{1-h^2}\) and \(ts\).
+The perimeter of this ellipse satisfies
 \[
-  s\int_0^{2\pi}\!\sqrt{\sin^2\theta+t^2\cos^2\theta}\,d\theta
-  \leq s\int_0^{2\pi}\!\bigl(|\sin\theta|+t|\cos\theta|\bigr)\,d\theta
-  =4s(1+t).
+ s\int_0^{2\pi}\!\sqrt{\sin^2\theta+t^2\cos^2\theta}\,\dd\theta
+ \leq s\int_0^{2\pi}\!(|\sin\theta|+t|\cos\theta|)\,\dd\theta
+ =4s(1+t).
 \]
-The shorter arc between the two points has length at most \(2(1+t)\).
-Hence \(D(M_t)\leq2(1+t)\), and \eqref{eq:main} gives
+Taking the shorter arc gives \(D(M_t)\leq2(1+t)\). Hence
 \[
-  \frac{\pi}{2(1+t)^2}
-  \leq\frac{A(M_t)}{D(M_t)^2}\leq\frac{\pi}{2}.
+ \frac{\pi}{2(1+t)^2}\leq\frac{A(M_t)}{D(M_t)^2}<\frac{\pi}{2}.
 \]
 Letting \(t\downarrow0\) proves optimality in the smooth strictly
 convex class.
@@ -489,6 +1432,21 @@ P. Freitas and D. Krej\v{c}i\v{r}\'{\i}k,
 \href{https://doi.org/10.2748/tmj/1448900034}{\emph{Alexandrov's
 isodiametric conjecture and the cut locus of a surface}},
 Tohoku Math. J. (2) \textbf{67} (2015), no.~3, 405--417.
+
+\bibitem{Martin}
+G.~J. Martin,
+\href{https://doi.org/10.4171/117-1/15}{\emph{The theory of
+quasiconformal mappings in higher dimensions, I}}, in
+\emph{Handbook of Teichm\"uller Theory}, Vol.~IV, edited by
+A. Papadopoulos, European Mathematical Society, Z\"urich, 2014,
+Chapter~14. \href{https://arxiv.org/abs/1311.0899}{arXiv:1311.0899}.
+
+\bibitem{Schneider}
+R. Schneider,
+\href{https://doi.org/10.1017/CBO9781139003858}{\emph{Convex Bodies:
+The Brunn--Minkowski Theory}}, 2nd expanded ed., Encyclopedia of
+Mathematics and its Applications \textbf{151}, Cambridge University
+Press, Cambridge, 2014.
 
 \bibitem{Shioya}
 T. Shioya,
