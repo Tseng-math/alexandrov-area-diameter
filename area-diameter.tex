@@ -1,0 +1,507 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb}
+\usepackage[width=150mm,height=233mm,hcentering,includehead,headsep=6mm]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Area and Intrinsic Diameter of Closed Convex Surfaces},
+  pdfauthor={Tseng},
+  pdfsubject={Alexandrov's isodiametric inequality for convex surfaces},
+  pdfkeywords={convex surfaces, intrinsic diameter, Green function, second variation}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\B}{\overline{B}}
+\newcommand{\diag}{\operatorname{Diag}}
+\DeclareMathOperator{\dist}{dist}
+
+\title[Area and intrinsic diameter of convex surfaces]
+  {\large Area and Intrinsic Diameter\\of Closed Convex Surfaces}
+\author{Tseng}
+\date{}
+\subjclass[2020]{Primary 53C45, 53C20. Secondary 52A15}
+\keywords{Convex surface, isodiametric inequality, intrinsic diameter, Green function}
+\thanks{\textit{AI Disclosure:} The author selected the problem. AI developed the proof and wrote the manuscript.}
+
+\begin{document}
+
+\begin{abstract}
+We prove the sharp inequality \(A\leq (\pi/2)D^2\) conjectured by
+Alexandrov for the area \(A\) and intrinsic diameter \(D\) of a closed
+convex surface. On a smooth two-sphere, the mixed Hessian of a Green
+function has zero trace after parallel transport. We combine this
+identity with the second variation of energy in a two-point maximum
+argument that avoids differentiating the distance at cut points.
+Outer approximation extends the estimate to nonsmooth convex surfaces.
+The double of a disk attains equality, and oblate ellipsoids approach
+the optimal ratio.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Gluing two copies of a Euclidean disk along their common boundary doubles
+the area and preserves the diameter. Alexandrov \cite{Alexandrov} conjectured
+that among closed convex surfaces of prescribed intrinsic diameter this
+construction gives the largest possible area.
+
+We take a \emph{closed convex surface} to be the boundary of a compact
+convex set with nonempty interior in \(\R^3\), or the double of a compact
+convex set with nonempty interior in \(\R^2\). In the latter case the two
+copies are identified along their boundaries. We write \(d\) for the
+intrinsic length metric and \(D=\sup_{x,y\in M}d(x,y)\) for its diameter.
+The area \(A\) is the usual surface area, measured by Euclidean
+\(\mathcal H^2\) on a convex boundary and by the sum of the two planar
+areas on a double.
+
+\begin{theorem}\label{thm:main}
+Every closed convex surface \(M\) satisfies
+\begin{equation}\label{eq:main}
+  A\leq \frac{\pi}{2}D^2.
+\end{equation}
+Equality holds for the double of a Euclidean disk. The constant
+\(\pi/2\) is optimal even among smooth strictly convex surfaces.
+\end{theorem}
+
+For smooth two-spheres of nonnegative Gaussian curvature, Calabi and
+Cao \cite{CalabiCao} obtained the bound \(A/D^2\leq 8/\pi\), and
+Shioya \cite[Corollary~2]{Shioya} improved the upper bound to
+\((\sqrt{21}-3)\pi/2\). Freitas and Krej\v{c}i\v{r}\'{\i}k
+\cite{FreitasKrejcirik} proved the conjectured inequality for ellipsoids
+using the cut locus of an umbilical point. Stehl\'{\i}k
+\cite[Theorem~1]{Stehlik} obtained \(A/D^2\leq 2\pi/3\) for all closed
+convex surfaces by averaging over the curvature measure.
+
+To prove \eqref{eq:main} in the smooth case, we vary the endpoints of a
+minimizing geodesic with opposite unit velocities, identifying the tangent
+planes by parallel transport. Summed over two orthogonal directions, the
+second derivatives of a Green function \(G\) give \(-4\pi/A\). For
+\(\tfrac12 d^2-a\log d\), with \(a>D^2\), the corresponding derivatives
+of smooth lower supports sum to at least \(8\). Adding \(bG\) with
+\(b>a\) forces the maximum off the diagonal, where comparison gives
+\(8\leq4\pi b/A\).
+
+\section{A trace identity on the two-sphere}\label{sec:green}
+
+Let \((M,g)\) be a smooth oriented Riemannian two-sphere of area \(A\).
+We use \(\Delta=\operatorname{div}\nabla\) and denote rotation by
+\(\pi/2\) in the positive direction by \(J\). All Hessians on \(M\times M\)
+are taken with respect to the product metric. Write
+\(\diag M=\{(x,x):x\in M\}\).
+
+\begin{lemma}\label{lem:green}
+There is a smooth symmetric function
+\(G:(M\times M)\setminus\diag M\to\R\) such that
+\begin{equation}\label{eq:log}
+  G(x,y)=\log d(x,y)+O(1)
+  \qquad\text{uniformly as }d(x,y)\to0.
+\end{equation}
+For every \(x\ne y\), every orientation-preserving linear isometry
+\(P:T_xM\to T_yM\), and every positively oriented orthonormal basis
+\((e_1,e_2)\) of \(T_xM\), one has
+\begin{equation}\label{eq:trace}
+  \sum_{i=1}^2 \nabla^2G\bigl((e_i,-Pe_i),(e_i,-Pe_i)\bigr)
+  =-\frac{4\pi}{A}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By uniformization there is an orientation-preserving conformal
+diffeomorphism \(\Phi:M\to S^2\) onto the unit sphere. Write \(g_0\)
+for the pullback of the round metric and \(g=e^{2u}g_0\). Set
+\[
+  L(x,y)=\log|\Phi(x)-\Phi(y)|.
+\]
+Choose a stereographic chart compatible with the orientation and with
+pole distinct from both images. In the induced complex coordinates
+\(z,w\) of \(x,y\), respectively,
+\begin{equation}\label{eq:stereo}
+  L=\log 2+\log|z-w|
+      -\tfrac12\log(1+|z|^2)-\tfrac12\log(1+|w|^2).
+\end{equation}
+Since \(g_0=4|dz|^2/(1+|z|^2)^2\) and the Euclidean Laplacian of
+\(\log(1+|z|^2)\) is \(4/(1+|z|^2)^2\), we obtain, off the diagonal,
+\[
+  \Delta_{g_0,x}L=-\tfrac12,
+  \qquad \Delta_{g,x}L=-\tfrac12 e^{-2u(x)}.
+\]
+The function \(\tfrac12 e^{-2u}-2\pi/A\) has integral zero with
+respect to \(dA_g\), since \(e^{-2u}dA_g=dA_{g_0}\) and the round
+sphere has area \(4\pi\). The Poisson equation on the closed surface
+therefore admits a smooth solution \(h\) with
+\[
+  \Delta_g h=\tfrac12 e^{-2u}-\frac{2\pi}{A}.
+\]
+It follows that \(G(x,y)=L(x,y)+h(x)+h(y)\) satisfies
+\begin{equation}\label{eq:lap}
+  \Delta_xG=\Delta_yG=-\frac{2\pi}{A}
+  \qquad (x\ne y).
+\end{equation}
+In particular, \(G\) is a Green function with logarithmic singularity
+of coefficient one. Indeed, \(\log|z-w|\) contributes a point mass of
+weight \(2\pi\) to the distributional Laplacian. The round distance is
+uniformly comparable to both the chord length and \(d\), the latter by
+compactness. Since \(h\) is bounded, this proves \eqref{eq:log}.
+
+For \(X\in T_xM\) and \(Y\in T_yM\), put
+\(H(X,Y)=\nabla^2G((X,0),(0,Y))\). The product connection has no
+mixed terms, and only \(\log|z-w|\) in \eqref{eq:stereo} contributes
+to this derivative. Thus
+\[
+  H(X,Y)=\operatorname{Re}\frac{dz(X)\,dw(Y)}{(z-w)^2},
+  \qquad H(JX,JY)=-H(X,Y),
+\]
+where the second identity follows from complex linearity of \(dz\)
+and \(dw\). Since \(e_2=Je_1\) and \(PJ=JP\), the two terms in
+\(\sum_i H(e_i,Pe_i)\) cancel. By \eqref{eq:lap}, the left side of
+\eqref{eq:trace} is therefore
+\[
+  \Delta_xG+\Delta_yG-2\sum_{i=1}^2 H(e_i,Pe_i)
+  =-\frac{4\pi}{A}.\qedhere
+\]
+\end{proof}
+
+\section{The two-point argument}\label{sec:smooth}
+
+\begin{proposition}\label{prop:smooth}
+Let \((M,g)\) be a smooth Riemannian two-sphere with Gaussian
+curvature \(K\geq0\). Its area \(A\) and diameter \(D\) satisfy
+\(A\leq(\pi/2)D^2\).
+\end{proposition}
+
+To see why a logarithm enters the distance term, consider \(x,y\in\R^2\)
+with \(r=|x-y|>0\) and an orthonormal basis \((e_1,e_2)\).
+Replacing \((x,y)\) by \((x+te_i,y-te_i)\) changes \(x-y\) by \(2te_i\).
+Thus the sum of the two second derivatives of a radial function
+\(\psi(r)\) is four times its planar Laplacian. For
+\(\psi_a(r)=\tfrac12 r^2-a\log r\) we have
+\[
+  4\left(\psi_a''(r)+\frac{\psi_a'(r)}{r}\right)=8,
+  \qquad
+  \psi_a'(r)=r-\frac{a}{r}.
+\]
+Choosing \(a>D^2\) makes \(\psi_a\) decreasing on \((0,D]\) without
+changing the sum. Under the hypothesis \(K\geq0\), this monotonicity
+ensures that the curvature contribution to the sum is nonnegative.
+
+\begin{proof}
+Fix \(D^2<a<b\) and let \(G\) be as in Lemma~\ref{lem:green}.
+On the complement of the diagonal define
+\begin{equation}\label{eq:test}
+  F(x,y)=\tfrac12 d(x,y)^2-a\log d(x,y)+bG(x,y).
+\end{equation}
+By \eqref{eq:log}, \(F(x,y)=(b-a)\log d(x,y)+O(1)\) tends uniformly
+to \(-\infty\) at the diagonal. Compactness therefore gives a maximizing
+pair \((p,q)\) with \(p\ne q\). Set \(r=d(p,q)\), and choose any
+minimizing geodesic \(\gamma:[0,1]\to M\) from \(p\) to \(q\) with
+\(|\dot\gamma|=r\). Let \(P_s\) be parallel transport from \(p\) to
+\(\gamma(s)\) along \(\gamma\), and put
+\[
+  P=P_1,\qquad e_1=\dot\gamma(0)/r,\qquad e_2=Je_1.
+\]
+
+\medskip
+\noindent\emph{Comparison at the cut locus.}
+For \(i=1,2\), define
+\[
+  \Gamma_i(s,t)=\exp_{\gamma(s)}\bigl(t(1-2s)P_se_i\bigr)
+\]
+and let \(E_i(t)\) be the energy of \(s\mapsto\Gamma_i(s,t)\), given by
+\[
+  E_i(t)=\frac12\int_0^1|\partial_s\Gamma_i(s,t)|^2\,ds.
+\]
+The endpoints move along the geodesics
+\[
+  p_i(t)=\exp_p(te_i),\qquad q_i(t)=\exp_q(-tPe_i).
+\]
+The distance between them is at most the length of the varied curve.
+By Cauchy--Schwarz and the constant speed of the original minimizer,
+\[
+  \tfrac12 d(p_i(t),q_i(t))^2\leq E_i(t),
+  \qquad E_i(0)=\tfrac12 r^2.
+\]
+Since \(0<r^2<a\), continuity ensures that for all sufficiently small
+\(|t|\) both sides of the inequality lie in \((0,a/2)\).
+
+Writing \(\psi_a(r)=f(r^2/2)\), we obtain
+\[
+  f(v)=v-\frac a2\log(2v),\qquad f'(v)=1-\frac{a}{2v}.
+\]
+Since \(f\) decreases on \((0,a/2)\), applying it reverses the energy
+inequality. Thus the smooth function
+\(B_i(t)=f(E_i(t))+bG(p_i(t),q_i(t))\) satisfies
+\begin{equation}\label{eq:contact}
+  B_i(t)\leq F(p_i(t),q_i(t))\leq F(p,q)=B_i(0).
+\end{equation}
+Consequently \(B_i''(0)\leq0\). This argument applies even if the
+minimizer is nonunique or \(p\) and \(q\) are conjugate along \(\gamma\).
+For a related use of geodesic variations in a two-point comparison,
+see Andrews and Clutterbuck \cite[Section~2]{AndrewsClutterbuck}.
+
+\medskip
+\noindent\emph{First and second variations.}
+The variational fields and their covariant derivatives are
+\[
+  V_i(s)=\partial_t\Gamma_i(s,0)=(1-2s)P_se_i,
+  \qquad \nabla_sV_i=-2P_se_i.
+\]
+Since \(\dot\gamma(s)=rP_se_1\), the first variation gives
+\[
+  E_i'(0)=\int_0^1\langle\nabla_sV_i,\dot\gamma\rangle\,ds
+          =-2r\langle e_i,e_1\rangle.
+\]
+In particular,
+\begin{equation}\label{eq:first}
+  E_1'(0)=-2r,\qquad E_2'(0)=0,\qquad
+  \sum_{i=1}^2\bigl(E_i'(0)\bigr)^2=4r^2.
+\end{equation}
+For each fixed \(s\), the curve \(t\mapsto\Gamma_i(s,t)\) is an affinely
+parametrized geodesic. The endpoint acceleration terms in the second
+variation of energy therefore vanish. With the curvature convention
+\[
+  \langle R(U,T)T,U\rangle=K\bigl(|U|^2|T|^2-\langle U,T\rangle^2\bigr),
+\]
+the second variation formula becomes
+\[
+  E_i''(0)=\int_0^1\!
+    \bigl(|\nabla_sV_i|^2-\langle R(V_i,\dot\gamma)\dot\gamma,V_i\rangle
+    \bigr)\,ds.
+\]
+Both fields satisfy \(|\nabla_sV_i|^2=4\). The curvature term vanishes
+for the tangential field \(V_1\). For the normal field \(V_2\) it is
+\(r^2(1-2s)^2K(\gamma(s))\). Hence
+\begin{equation}\label{eq:energy}
+  \sum_{i=1}^2 E_i''(0)=8-r^2 I_\gamma,
+  \qquad
+  I_\gamma=\int_0^1(1-2s)^2 K(\gamma(s))\,ds\geq0.
+\end{equation}
+
+\medskip
+\noindent\emph{The trace at the maximum.}
+Each pair \((p_i(t),q_i(t))\) traces a product geodesic with initial
+velocity \((e_i,-Pe_i)\). Since parallel transport preserves orientation,
+\eqref{eq:trace} gives
+\begin{equation}\label{eq:Gvariation}
+  \left.\sum_{i=1}^2\frac{d^2}{dt^2}G(p_i(t),q_i(t))\right|_{t=0}
+      =-\frac{4\pi}{A}.
+\end{equation}
+Set \(v=r^2/2\), the common initial energy. By \eqref{eq:contact},
+the chain rule, and \eqref{eq:Gvariation},
+\[
+  0\geq \sum_{i=1}^2 B_i''(0)
+  =f'(v)\sum_{i=1}^2 E_i''(0)
+    +f''(v)\sum_{i=1}^2\bigl(E_i'(0)\bigr)^2-\frac{4\pi b}{A}.
+\]
+Since \(f''(v)=a/(2v^2)\), we have \(f'(v)+vf''(v)=1\).
+Substitution of \eqref{eq:first} and \eqref{eq:energy} now yields
+\begin{align*}
+  0\ \geq\ \sum_{i=1}^2 B_i''(0)
+    &= f'(v)(8-r^2I_\gamma)+4r^2 f''(v)-\frac{4\pi b}{A}\\
+    &= 8\bigl(f'(v)+vf''(v)\bigr)+(a-r^2)I_\gamma-\frac{4\pi b}{A}\\
+    &= 8+(a-r^2)I_\gamma-\frac{4\pi b}{A}.
+\end{align*}
+The curvature contribution \((a-r^2)I_\gamma\) is nonnegative, since
+\(r^2\leq D^2<a\) and \(K\geq0\). We conclude that
+\[
+  8\leq \frac{4\pi b}{A}, \qquad\text{or equivalently}\qquad
+  A\leq\frac{\pi b}{2}.
+\]
+For every \(b>D^2\) we can choose \(a\) between \(D^2\) and \(b\)
+in \eqref{eq:test}. Letting \(b\downarrow D^2\) proves the proposition.
+\end{proof}
+
+\newpage
+\section{Convex boundaries without regularity assumptions}\label{sec:convex}
+
+We approximate a convex body \(C\subset\R^3\) from the outside by
+smooth strictly convex bodies. To control their intrinsic diameters
+we use the following monotonicity property.
+
+\begin{lemma}\label{lem:projection}
+If \(C_1\subseteq C_2\) are compact convex bodies with nonempty
+interiors, then
+\[
+  A(\partial C_1)\leq A(\partial C_2),
+  \qquad D(\partial C_1)\leq D(\partial C_2).
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(\Pi:\R^3\to C_1\) be the nearest-point projection.
+Recall that \(\Pi(y)=x\) precisely when \(x\in C_1\) and
+\[
+  \langle y-x,z-x\rangle\leq0\qquad\text{for all }z\in C_1.
+\]
+Applying this criterion at \(y\) and \(y'\), with \(z=\Pi(y')\) and
+\(z=\Pi(y)\), respectively, and adding yields
+\[
+  |\Pi(y)-\Pi(y')|^2
+  \leq\langle y-y',\Pi(y)-\Pi(y')\rangle.
+\]
+Thus \(\Pi\) is \(1\)-Lipschitz in the Euclidean metric.
+
+No point of \(\partial C_2\) lies in the interior of \(C_1\), so
+\(\Pi\) maps \(\partial C_2\) into \(\partial C_1\).
+For surjectivity, take \(x\in\partial C_1\) and an outward unit
+supporting normal \(n\) at \(x\). Let \(y=x+tn\) be the last point
+of the ray in \(C_2\), allowing \(t=0\). Then \(y\in\partial C_2\)
+and \(\langle y-x,z-x\rangle\leq0\) for all \(z\in C_1\), so
+\(\Pi(y)=x\).
+
+Since \(\Pi\) does not increase \(\mathcal H^2\), this proves the area
+inequality. Every rectifiable curve in \(\partial C_2\)
+projects to a curve of no greater length in \(\partial C_1\).
+Taking infima over curves shows that the restriction of \(\Pi\) is
+also \(1\)-Lipschitz for the intrinsic metrics. Surjectivity gives the
+diameter inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for convex boundaries]
+Translate \(C\) so that \(\rho\B\subset C\subset R\B\) for some
+\(0<\rho<R\), where \(\B\) is the closed unit ball. The Euclidean
+distance function \(\delta_C=\dist(\,\cdot\,,C)\) is convex and
+\(1\)-Lipschitz. For \(\varepsilon>0\), let \(\eta_\varepsilon\) be
+a nonnegative smooth mollifier of integral one supported in
+\(\varepsilon\B\), and set
+\[
+  u_\varepsilon(x)=(\delta_C*\eta_\varepsilon)(x)+\varepsilon|x|^2,
+  \qquad C_\varepsilon=\{u_\varepsilon\leq\varepsilon(2+R^2)\}.
+\]
+Convolution preserves convexity, and the Lipschitz bound gives
+\[
+  \nabla^2u_\varepsilon\geq 2\varepsilon\,\mathrm{Id},
+  \qquad
+  \bigl|\delta_C*\eta_\varepsilon-\delta_C\bigr|\leq\varepsilon.
+\]
+On \(C\) we have \(u_\varepsilon\leq\varepsilon(1+R^2)\), so
+\(C\subset\operatorname{int} C_\varepsilon\).
+The function \(u_\varepsilon\) is coercive and strictly convex, so its only
+critical point is its global minimizer. The chosen level lies strictly
+above the minimum and is therefore compact and regular. On this level
+the outward unit normal
+\(\nu=\nabla u_\varepsilon/|\nabla u_\varepsilon|\) satisfies
+\[
+  \langle D_X\nu,X\rangle
+  =\frac{\nabla^2u_\varepsilon(X,X)}{|\nabla u_\varepsilon|}>0
+\]
+for every nonzero tangent vector \(X\). Thus the boundary has positive
+Gaussian curvature. It is homeomorphic to \(S^2\) by radial projection
+from the origin.
+
+For \(x\in C_\varepsilon\) we have
+\(\delta_C(x)\leq\varepsilon(3+R^2)\). Since \(\rho\B\subset C\)
+and \(C\) is convex, it follows that
+\[
+  C\subset C_\varepsilon
+  \subset C+\varepsilon(3+R^2)\B
+  \subset (1+c\varepsilon)C,\qquad c=\frac{3+R^2}{\rho}.
+\]
+Here we used \(C+c\varepsilon C=(1+c\varepsilon)C\).
+Apply Lemma~\ref{lem:projection} to the inner and outer inclusions
+and Proposition~\ref{prop:smooth} to the intermediate surface. As
+intrinsic distances scale linearly under dilations, we obtain
+\[
+  A(\partial C)\leq A(\partial C_\varepsilon)
+  \leq\frac{\pi}{2}D(\partial C_\varepsilon)^2
+  \leq\frac{\pi}{2}(1+c\varepsilon)^2D(\partial C)^2.
+\]
+Sending \(\varepsilon\) to zero proves \eqref{eq:main}.
+\end{proof}
+
+\section{Planar doubles and sharpness}\label{sec:sharp}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{thm:main}]
+Let \(M\) be the double of a planar convex body \(\Omega\)
+of Euclidean diameter \(d_0\). We claim that \(D=d_0\). The projection
+onto \(\Omega\) is a \(1\)-Lipschitz surjection, so \(D\geq d_0\).
+Points in the same copy can be joined by a segment of length at most
+\(d_0\). For points in different copies, take a line through their
+projections \(x,y\), choosing any such line if \(x=y\). Its intersection
+with \(\Omega\) is a segment \([u,v]\). The two paths that change
+copies at \(u\) and \(v\), respectively, have lengths whose sum is
+\[
+  (|x-u|+|y-u|)+(|x-v|+|y-v|)=2|u-v|.
+\]
+Thus the shorter path has length at most \(d_0\), proving the claim.
+
+The planar isodiametric inequality follows here from Brunn--Minkowski.
+Indeed, the difference set \(\Omega-\Omega\) lies in the disk of
+radius \(d_0\) about the origin, so
+\[
+  4|\Omega|\leq|\Omega-\Omega|\leq\pi d_0^2.
+\]
+Consequently \(A=2|\Omega|\leq(\pi/2)D^2\). For a disk of radius
+\(R\) we have \(A=2\pi R^2\) and \(D=2R\), giving equality.
+
+Finally, consider the smooth strictly convex ellipsoids
+\[
+  M_t=\{(x,y,z)\in\R^3:x^2+y^2+z^2/t^2=1\},
+  \qquad 0<t\leq1.
+\]
+The two closed halves cut out by \(z=0\) each project orthogonally onto
+the unit disk and meet in a circle of zero area. Hence \(A(M_t)\geq2\pi\).
+Any two distinct points of \(M_t\) lie in a common vertical plane.
+If its distance from the vertical axis is \(h\), then \(h<1\) and the
+section is an ellipse with semiaxes \(s=\sqrt{1-h^2}\) and \(ts\).
+Its perimeter satisfies
+\[
+  s\int_0^{2\pi}\!\sqrt{\sin^2\theta+t^2\cos^2\theta}\,d\theta
+  \leq s\int_0^{2\pi}\!\bigl(|\sin\theta|+t|\cos\theta|\bigr)\,d\theta
+  =4s(1+t).
+\]
+The shorter arc between the two points has length at most \(2(1+t)\).
+Hence \(D(M_t)\leq2(1+t)\), and \eqref{eq:main} gives
+\[
+  \frac{\pi}{2(1+t)^2}
+  \leq\frac{A(M_t)}{D(M_t)^2}\leq\frac{\pi}{2}.
+\]
+Letting \(t\downarrow0\) proves optimality in the smooth strictly
+convex class.
+\end{proof}
+
+\begin{thebibliography}{9}
+
+\bibitem{Alexandrov}
+A.~D. Alexandrov,
+\emph{Selected Works, Part~II: Intrinsic Geometry of Convex Surfaces},
+edited by S.~S. Kutateladze, Chapman \& Hall/CRC, Boca Raton, FL, 2006.
+
+\bibitem{AndrewsClutterbuck}
+B. Andrews and J. Clutterbuck,
+\href{https://doi.org/10.2140/apde.2013.6.1013}{\emph{Sharp modulus of
+continuity for parabolic equations on manifolds and lower bounds for the
+first eigenvalue}}, Anal. PDE \textbf{6} (2013), no.~5, 1013--1024.
+
+\bibitem{CalabiCao}
+E. Calabi and J. Cao,
+\href{https://doi.org/10.4310/jdg/1214453180}{\emph{Simple closed
+geodesics on convex surfaces}}, J. Differential Geom. \textbf{36}
+(1992), no.~3, 517--549.
+
+\bibitem{FreitasKrejcirik}
+P. Freitas and D. Krej\v{c}i\v{r}\'{\i}k,
+\href{https://doi.org/10.2748/tmj/1448900034}{\emph{Alexandrov's
+isodiametric conjecture and the cut locus of a surface}},
+Tohoku Math. J. (2) \textbf{67} (2015), no.~3, 405--417.
+
+\bibitem{Shioya}
+T. Shioya,
+\href{https://doi.org/10.1007/s10711-014-0017-9}{\emph{Estimate of
+isodiametric constant for closed surfaces}}, Geom. Dedicata
+\textbf{174} (2015), 279--285.
+
+\bibitem{Stehlik}
+M. Stehl\'{\i}k,
+\emph{An improved isodiametric inequality for convex surfaces},
+\href{https://arxiv.org/abs/2611.08829}{arXiv:2611.08829}
+[math.DG] (2026).
+
+\end{thebibliography}
+
+\end{document}
